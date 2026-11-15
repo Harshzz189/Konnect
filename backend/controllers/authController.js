@@ -54,7 +54,8 @@ async function login(req, res) {
         );
         res.cookie("auth", token, {
           httpOnly: true,
-          sameSite: "lax",
+          sameSite: "none",
+          secure: true,
           maxAge: 1000 * 60 * 60 * 24,
         });
         return res
