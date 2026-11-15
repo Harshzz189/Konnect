@@ -91,7 +91,11 @@ async function logOut(req, res) {
         error: "Token Missed unable to perform action",
       });
     } else {
-      res.clearCookie("auth", { httpOnly: true, sameSite: "lax" });
+      res.clearCookie("auth", {
+        httpOnly: true,
+        sameSite: "none",
+        secure: true,
+      });
       return res
         .status(200)
         .json({ data: null, log: "User Logged Out", error: null });
