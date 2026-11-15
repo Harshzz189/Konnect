@@ -1,17 +1,17 @@
-import axios from "axios";
+import axiosInstance from "./Thunk/axios";
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router";
 export function ProtectedRoute({ children }) {
-    const [authorised,setAuthorised]=useState(false);
+  const [authorised, setAuthorised] = useState(false);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     async function checkAuth() {
       try {
-        const res = await axios.get("http://localhost:5050/auth", {
+        const res = await axiosInstance.get("/auth", {
           withCredentials: true,
         });
         //Here Console was ruuning for 4 times  note down this here
-        setAuthorised(res.data.data)
+        setAuthorised(res.data.data);
       } catch (err) {
         console.log(err.message);
       } finally {
