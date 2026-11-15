@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useNavigate } from "react-router";
-import axios from "axios";
+import axiosInstance from "./Thunk/axios";
 export function Navigation() {
   const navigate = useNavigate();
   function navStyle({ isActive }) {
@@ -15,7 +15,7 @@ export function Navigation() {
     };
   }
   async function handleClick() {
-    const userLogOut = await axios.get("http://localhost:5050/logout", {
+    const userLogOut = await axiosInstance.get("/logout", {
       withCredentials: true,
     });
     if (!userLogOut.data.error) {
