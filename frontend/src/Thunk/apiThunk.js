@@ -1,0 +1,143 @@
+import { createAsyncThunk } from "@reduxjs/toolkit";
+import axiosInstance from "./axios";
+export const fetchLogs = createAsyncThunk(
+  "fetch/userLogs",
+  async (values, thunkAPI) => {
+    try {
+      const response = await axiosInstance.get("/getLogs", {
+        withCredentials: true,
+      });
+      return response.data;
+    } catch (err) {
+      console.log(err.message);
+      return thunkAPI.rejectWithValue(err.response.data);
+    }
+  },
+);
+export const fetchPosts = createAsyncThunk(
+  "get/homepage",
+  async (values, thunkAPI) => {
+    try {
+      const response = await axiosInstance.get("/getTasks", {
+        withCredentials: true,
+      });
+      console.log(response.data.data);
+      return response.data.data;
+    } catch (err) {
+      console.log(err.message);
+      return thunkAPI.rejectWithValue(err.response.data);
+    }
+  },
+);
+export const commentPost = createAsyncThunk(
+  "send/comment",
+  async (values, thunkAPI) => {
+    try {
+      const response = await axiosInstance.post(
+        `/commentPost/${values._id}`,
+        values,
+        { withCredentials: true },
+      );
+      return response.data;
+    } catch (err) {
+      console.log(err.message);
+      return thunkAPI.rejectWithValue(err.response.data);
+    }
+  },
+);
+export const likePost = createAsyncThunk(
+  "like/post",
+  async (values, thunkAPI) => {
+    try {
+      const response = await axiosInstance.post(
+        `/likePost/${values._id}`,
+        values,
+        { withCredentials: true },
+      );
+      return response.data.data;
+    } catch (err) {
+      console.log(err.message);
+      return thunkAPI.rejectWithValue(err.response.data);
+    }
+  },
+);
+export const fetchMyPosts = createAsyncThunk(
+  "get/myPosts",
+  async (values, thunkAPI) => {
+    try {
+      const response = await axiosInstance.get("/myTasks", {
+        withCredentials: true,
+      });
+      return response.data.data;
+    } catch (err) {
+      console.log(err.message);
+      return thunkAPI.rejectWithValue(err.response.data);
+    }
+  },
+);
+export const deleteMyPost = createAsyncThunk(
+  "fetch/myPosts",
+  async (values, thunkAPI) => {
+    try {
+      const response = await axiosInstance.post(
+        `/deletePost/${values._id}`,
+        values,
+        {
+          withCredentials: true,
+        },
+      );
+      return response.data.data;
+    } catch (err) {
+      console.log(err.message);
+      return thunkAPI.rejectWithValue(err.response.data);
+    }
+  },
+);
+export const createPost = createAsyncThunk(
+  "create/newPost",
+  async (values, thunkAPI) => {
+    try {
+      console.log(values);
+      const response = await axiosInstance.post("/createPost", values, {
+        withCredentials: true,
+      });
+      return response.data.data;
+    } catch (err) {
+      console.log(err.message);
+      return thunkAPI.rejectWithValue(err.response.data);
+    }
+  },
+);
+export const editPost = createAsyncThunk(
+  "edit/myTasks",
+  async (values, thunkApi) => {
+    try {
+      console.log(values);
+      const response = await axiosInstance.post(
+        `/editPost/${values._id}`,
+        values,
+        {
+          withCredentials: true,
+        },
+      );
+      return response.data.data;
+    } catch (err) {
+      console.log(err.message);
+      return thunkApi.rejectWithValue(err.response.data);
+    }
+  },
+);
+export const fetchNotifications = createAsyncThunk(
+  "fetch/notifications",
+  async (values, thunkAPI) => {
+    try {
+      const response = await axiosInstance.get("/getNotifications", {
+        withCredentials: true,
+      });
+      console.log(response.data);
+      return response.data.data;
+    } catch (err) {
+      return thunkAPI.rejectWithValue(err.response.data || err.message);
+    }
+  },
+);
