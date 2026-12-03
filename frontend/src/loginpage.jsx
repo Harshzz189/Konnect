@@ -6,24 +6,20 @@ import { useNavigate } from "react-router";
 import { socket } from "./sockets/socketHandler";
 export function LoginPage() {
   const [isSignUp, setIsSignUp] = useState(false);
-  const [admin, setAdmin] = useState(false);
   const navigate = useNavigate();
   const initialValues = {
     email: "",
     userName: "",
     password: "",
   };
-  const initialValues2 = {
-    password: "",
-  };
-
   const validationSchema = yup.object({
     email: yup.string().email("invalid Format").required("Email is required"),
+    userName: yup.string().when("$isSignUp", {
+      is: true,
+      then: (schema) => schema.required("Required"),
+      otherwise: (schema) => schema.notRequired(),
+    }),
     password: yup.string().required("Password is Required"),
-  });
-
-  const validationSchema2 = yup.object({
-    password: yup.string().required("password is required"),
   });
   async function onSubmit(values) {
     console.log(values);
@@ -43,6 +39,7 @@ export function LoginPage() {
     if (isSignUp) {
       const userSignUp = await axiosInstance.post("/signUp", {
         email: values.email,
+        userName: values.userName,
         password: values.password,
       });
       if (userSignUp.data.data) {
@@ -53,99 +50,65 @@ export function LoginPage() {
       }
     }
   }
-  async function onSubmit2(values) {
-    const adminAccess = await axiosInstance.post("/adminLogIn", values, {
-      withCredentials: true,
-    });
-    if (!adminAccess.error) {
-      navigate("/home");
-    } else {
-      navigate("/login");
-    }
-  }
   return (
-    <>
-      {admin ? (
-        <Formik
-          initialValues={initialValues2}
-          validationSchema={validationSchema2}
-          onSubmit={onSubmit2}
+    <div style={{ display: "grid", gridTemplateColumns: "45% 75%" }}>
+      <div></div>
+      <Formik
+        validationSchema={validationSchema}
+        onSubmit={onSubmit}
+        initialValues={initialValues}
+      >
+        <Form
+          style={{ display: "flex", flexDirection: "column", width: "50%" }}
         >
-          <Form>
-            <Field placeholder="Enter the Admin" name="password" />
-            <ErrorMessage name="password" />
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-around",
-              }}
-            >
-              <input
-                type="checkbox"
-                onChange={() => setAdmin((prev) => !prev)}
-              />
-              <label>User</label>
-            </div>
-            <button>Log-In</button>
-          </Form>
-        </Formik>
-      ) : (
-        <Formik
-          validationSchema={validationSchema}
-          onSubmit={onSubmit}
-          initialValues={initialValues}
-        >
-          <Form
-            style={{ display: "flex", flexDirection: "column", width: "50%" }}
+          <Field
+            placeholder={isSignUp ? "Enter Your Email" : "Enter Your Email"}
+            name="email"
+          />
+          <ErrorMessage name="email" component="div" />
+          {isSignUp ? (
+            <>
+              <Field placeholder="Create UserName" name="userName" />
+              <ErrorMessage name="userName" component="div" />
+            </>
+          ) : (
+            ""
+          )}
+          <Field
+            placeholder={
+              isSignUp ? "Create a Strong Password" : "Enter Your Password"
+            }
+            name="password"
+          />
+          <ErrorMessage name="password" component="div" />
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-around",
+            }}
+          ></div>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-around",
+            }}
           >
-            <Field
-              placeholder={isSignUp ? "Enter Your Email" : "Enter Your Email"}
-              name="email"
-            />
-            <ErrorMessage name="email" component="div" />
-            <Field
-              placeholder={
-                isSignUp ? "Create a Strong Password" : "Enter Your Password"
-              }
-              name="password"
-            />
-            <ErrorMessage name="password" component="div" />
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-around",
+            <button type="submit">
+              {isSignUp ? "Create-Account" : "Log-In"}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setIsSignUp((prev) => !prev);
               }}
             >
-              <input
-                type="checkbox"
-                onChange={() => setAdmin((prev) => !prev)}
-              />
-              <label>Admin</label>
-            </div>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-around",
-              }}
-            >
-              <button type="submit">
-                {isSignUp ? "Create-Account" : "Log-In"}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setIsSignUp((prev) => !prev);
-                }}
-              >
-                {isSignUp ? "Go-Back" : "Sign-Up"}
-              </button>
-            </div>
-          </Form>
-        </Formik>
-      )}
-    </>
+              {isSignUp ? "Go-Back" : "Sign-Up"}
+            </button>
+          </div>
+        </Form>
+      </Formik>
+    </div>
   );
 }
