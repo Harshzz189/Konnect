@@ -7,9 +7,11 @@ import { CreateTask } from "./profile/taskCreation";
 import { ProfilePage } from "./profile/profile";
 import { SocketHandler } from "./sockets/socketHandler";
 import { ActivityLog } from "./profile/activityLog";
+import { ErrorNotifier } from "./errorNotification";
 function App() {
   return (
     <>
+      <ErrorNotifier />
       <SocketHandler />
       <Routes>
         <Route path="/login" element={<LoginPage />}></Route>

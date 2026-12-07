@@ -197,7 +197,7 @@ export function Homepage() {
       style={{
         display: "grid",
         gridTemplateColumns: "65% 35%",
-        height: "800px",
+        height: "750px",
         border: "solid 3px rgb(226, 53, 53)",
         padding: "4px",
         overflowY: "auto",

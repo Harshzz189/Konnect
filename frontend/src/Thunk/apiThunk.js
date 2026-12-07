@@ -1,5 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axiosInstance from "./axios";
+import { displayError } from "../Slices/errorSlice";
 export const fetchLogs = createAsyncThunk(
   "fetch/userLogs",
   async (values, thunkAPI) => {
@@ -9,6 +10,9 @@ export const fetchLogs = createAsyncThunk(
       });
       return response.data;
     } catch (err) {
+      thunkAPI.dispatch(
+        displayError({ error: err?.response?.data || "Fetching Logs Failed" }),
+      );
       console.log(err.message);
       return thunkAPI.rejectWithValue(err.response.data);
     }
@@ -25,6 +29,9 @@ export const fetchPosts = createAsyncThunk(
       return response.data.data;
     } catch (err) {
       console.log(err.message);
+      thunkAPI.dispatch(
+        displayError({ error: err?.response?.data || "Fetching Posts Failed" }),
+      );
       return thunkAPI.rejectWithValue(err.response.data);
     }
   },
@@ -41,6 +48,9 @@ export const commentPost = createAsyncThunk(
       return response.data;
     } catch (err) {
       console.log(err.message);
+      thunkAPI.dispatch(
+        displayError({ error: err?.response?.data || "Comment was Failed" }),
+      );
       return thunkAPI.rejectWithValue(err.response.data);
     }
   },
@@ -57,6 +67,9 @@ export const likePost = createAsyncThunk(
       return response.data.data;
     } catch (err) {
       console.log(err.message);
+      thunkAPI.dispatch(
+        displayError({ error: err?.response?.data || "Post Like Failed" }),
+      );
       return thunkAPI.rejectWithValue(err.response.data);
     }
   },
@@ -71,6 +84,11 @@ export const fetchMyPosts = createAsyncThunk(
       return response.data.data;
     } catch (err) {
       console.log(err.message);
+      thunkAPI.dispatch(
+        displayError({
+          error: err?.response?.data || "Fetching Your Data Failed",
+        }),
+      );
       return thunkAPI.rejectWithValue(err.response.data);
     }
   },
@@ -89,6 +107,9 @@ export const deleteMyPost = createAsyncThunk(
       return response.data.data;
     } catch (err) {
       console.log(err.message);
+      thunkAPI.dispatch(
+        displayError({ error: err?.response?.data || "Post Deletion  Failed" }),
+      );
       return thunkAPI.rejectWithValue(err.response.data);
     }
   },
@@ -104,6 +125,9 @@ export const createPost = createAsyncThunk(
       return response.data.data;
     } catch (err) {
       console.log(err.message);
+      thunkAPI.dispatch(
+        displayError({ error: err?.response?.data || "Post Creation Failed" }),
+      );
       return thunkAPI.rejectWithValue(err.response.data);
     }
   },
@@ -123,6 +147,9 @@ export const editPost = createAsyncThunk(
       return response.data.data;
     } catch (err) {
       console.log(err.message);
+      thunkAPI.dispatch(
+        displayError({ error: err?.response?.data || "Post Editing Failed" }),
+      );
       return thunkApi.rejectWithValue(err.response.data);
     }
   },
@@ -137,6 +164,11 @@ export const fetchNotifications = createAsyncThunk(
       console.log(response.data);
       return response.data.data;
     } catch (err) {
+      thunkAPI.dispatch(
+        displayError({
+          error: err?.response?.data || "Notifications Fetching Failed",
+        }),
+      );
       return thunkAPI.rejectWithValue(err.response.data || err.message);
     }
   },

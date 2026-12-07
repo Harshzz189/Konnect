@@ -1,6 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { fetchLogs, fetchNotifications } from "../Thunk/apiThunk";
-import { socket } from "../sockets/socketHandler";
 const initialState = {
   userName: "",
   userId: "",
