@@ -11,7 +11,7 @@ async function signUp(req, res) {
       return res.status(400).json({
         data: null,
         log: "user Creation failed due to existed UserName",
-        error: "Already Existed User Name ",
+        error: "Try New User Name",
       });
     } else {
       const userData = await User.create({ email, userName, password });
@@ -20,7 +20,6 @@ async function signUp(req, res) {
         .json({ data: userData, log: "creation Completed", error: null });
     }
   } catch (err) {
-    console.log(err.message);
     res
       .status(400)
       .json({ data: null, log: "creation failed", error: err.message });
@@ -42,7 +41,7 @@ async function login(req, res) {
         return res.status(400).json({
           data: null,
           log: "loginFailed",
-          error: "Password Is Correct",
+          error: "Incorrect Password",
         });
       } else {
         const token = jwt.sign(
@@ -78,7 +77,6 @@ async function isAuthorised(req, res) {
       log: "Auth Failed for the Access",
       error: err.message,
     });
-    console.log(err.message);
   }
 }
 async function logOut(req, res) {
@@ -88,7 +86,7 @@ async function logOut(req, res) {
       return res.status(400).json({
         data: null,
         log: "token was not found",
-        error: "Token Missed unable to perform action",
+        error: "Missing Token unable to perform action",
       });
     } else {
       res.clearCookie("auth", {

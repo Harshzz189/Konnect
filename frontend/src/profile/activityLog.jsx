@@ -13,9 +13,14 @@ export function ActivityLog() {
       <h2>My Activity</h2>
       {activityData?.map((item) => {
         return (
-          <div key={item._id}>
-            <h3>{item.logData}</h3>
-            <h4>{item.time.toString()}</h4>
+          <div
+            style={{ outline: "3px solid orange", padding: "4px" }}
+            key={item._id}
+          >
+            <h3 style={{ outline: "3px solid blue" }}>{item.logData}</h3>
+            <h4 style={{ outline: "3px solid green" }}>
+              {item.time.toString()}
+            </h4>
           </div>
         );
       })}

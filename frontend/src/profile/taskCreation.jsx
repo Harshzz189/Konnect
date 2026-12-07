@@ -80,23 +80,36 @@ export function CreateTask() {
   return (
     <>
       <Formik
+        style={{ outline: "3px solid orange" }}
         initialValues={initialValues}
         validationSchema={validationSchema}
         onSubmit={onSubmit}
       >
         <Form
-          style={{ display: "flex", flexDirection: "column", width: "50%" }}
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            width: "50%",
+            gap: "5px",
+            outline: "3px solid yellow",
+            padding: "8px",
+          }}
         >
-          <Field placeholder="enter title here" name="title"></Field>
+          <Field
+            style={{ outline: "3px solid orange" }}
+            placeholder="enter title here"
+            name="title"
+          ></Field>
           <ErrorMessage name="title" />
           <Field
+            style={{ outline: "3px solid orange" }}
             placeholder="description"
             as="textarea"
             row={5}
             name="description"
           />
           <ErrorMessage name="description" />
-          <div style={{ display: "flex" }}>
+          <div style={{ display: "flex", outline: "3px dashed black" }}>
             <label>Privacy</label>
             <div>
               <Field type="radio" name="privacy" value="Public" />
@@ -108,7 +121,7 @@ export function CreateTask() {
             </div>
             <ErrorMessage name="privacy" />
           </div>
-          <div style={{ display: "flex" }}>
+          <div style={{ display: "flex", outline: "3px dashed black" }}>
             <label>Visibility</label>
             <div>
               <Field type="radio" name="visibility" value="Owner" />
@@ -124,7 +137,7 @@ export function CreateTask() {
             </div>
             <ErrorMessage name="visibility" />
           </div>
-          <div style={{ display: "flex" }}>
+          <div style={{ display: "flex", outline: "3px dashed black" }}>
             <label>Accessibility</label>
             <div>
               <Field type="radio" name="accessibility" value="Owner" />
@@ -151,7 +164,7 @@ export function CreateTask() {
           validationSchema={validationSchema2}
           initialValues={initialValues2}
         >
-          <Form>
+          <Form style={{ outline: "3px solid blue" }}>
             {primaryForm?.visibility === "Restricted" ? (
               <FieldArray name="visibleTo">
                 {({ push, remove, form: { values } }) => (

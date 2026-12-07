@@ -1,8 +1,6 @@
 # Environment variables
 .env
 .env.*
-MONGO_URI=mongodb+srv://nallaniharsha189_db_user:vY0rQVI4HlJFrICF@konnect.fsq2y1z.mongodb.net/
-
 # Dependencies
 node_modules/
 

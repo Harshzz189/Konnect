@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchPosts, likePost, commentPost } from "./Thunk/apiThunk";
+import { Notifications } from "./profile/notifications";
 export function HomePagecards({ post }) {
   const [comment, setComment] = useState("");
   const [like, setlike] = useState(false);
@@ -12,19 +13,19 @@ export function HomePagecards({ post }) {
   );
   const dispatch = useDispatch();
   return (
-    <>
+    <div style={{ overflowY: "auto" }}>
       <div
         key={post.data._id}
         style={{
           display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          width: "850px",
+          gridTemplateColumns: "55% 35%",
           height: "380px",
-          margin: "20px auto",
           border: "1px solid #d1d5db",
           borderRadius: "12px",
           overflow: "hidden",
           boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
+          border: "3px solid rgb(21, 237, 61)",
+          padding: "4px",
         }}
       >
         <div
@@ -35,6 +36,7 @@ export function HomePagecards({ post }) {
             flexDirection: "column",
             minHeight: 0,
             borderRight: "1px solid #d1d5db",
+            border: "3px solid rgb(183, 21, 237)",
           }}
         >
           <div
@@ -43,17 +45,20 @@ export function HomePagecards({ post }) {
               overflowY: "auto",
               minHeight: 0,
               paddingRight: "8px",
+              outline: "3px solid yellow",
             }}
           >
-            <h3>{post.data.title}</h3>
+            <h3 style={{ outline: "3px solid black" }}>{post.data.title}</h3>
 
-            <p>{post.data.description}</p>
+            <p style={{ outline: "3px solid black" }}>
+              {post.data.description}
+            </p>
 
-            <p>
+            <p style={{ outline: "3px solid black" }}>
               <strong>Posted by:</strong> {post.data.createdBy?.userName}
             </p>
 
-            <small>
+            <small style={{ outline: "3px solid black" }}>
               {new Date(post.data.createdAt).toLocaleString("en-IN")}
             </small>
           </div>
@@ -62,9 +67,11 @@ export function HomePagecards({ post }) {
               borderTop: "1px solid #d1d5db",
               paddingTop: "12px",
               flexShrink: 0,
+              outline: "3px solid pink",
             }}
           >
             <button
+              style={{ outline: "3px solid black" }}
               onClick={() => {
                 dispatch(likePost({ _id: post.data._id }));
               }}
@@ -72,7 +79,7 @@ export function HomePagecards({ post }) {
               {like ? "DisLike" : "Like"}
             </button>
 
-            <span style={{ marginLeft: "10px" }}>
+            <span style={{ marginLeft: "10px", outline: "3px solid black" }}>
               {post.data.likes?.count || 0} Likes
             </span>
             {postData.postError ? <p>{postData.postError}</p> : ""}
@@ -85,15 +92,25 @@ export function HomePagecards({ post }) {
             display: "flex",
             flexDirection: "column",
             minHeight: 0,
+            outline: "3px solid lightBlue",
           }}
         >
-          <h3 style={{ marginTop: 0, flexShrink: 0 }}>Comments</h3>
+          <h3
+            style={{
+              marginTop: 0,
+              flexShrink: 0,
+              outline: "3px dashed black",
+            }}
+          >
+            Comments
+          </h3>
           <div
             style={{
               flex: 1,
               overflowY: "auto",
               minHeight: 0,
               paddingRight: "8px",
+              outline: "3px dashed black",
             }}
           >
             {post.data.comments?.map((comment) => (
@@ -101,8 +118,7 @@ export function HomePagecards({ post }) {
                 key={comment._id}
                 style={{
                   backgroundColor: "#f9fafb",
-                  padding: "12px",
-                  borderRadius: "8px",
+                  outline: "3px solid yellow",
                   marginBottom: "10px",
                 }}
               >
@@ -132,6 +148,7 @@ export function HomePagecards({ post }) {
           </div>
           <div
             style={{
+              outline: "3px solid green",
               borderTop: "1px solid #d1d5db",
               paddingTop: "12px",
               flexShrink: 0,
@@ -149,11 +166,13 @@ export function HomePagecards({ post }) {
                 flex: 1,
                 minWidth: 0,
                 padding: "9px",
+                outline: "3px dashed pink",
                 border: "1px solid #d1d5db",
                 borderRadius: "6px",
               }}
             />
             <button
+              style={{ outline: "3px solid orange" }}
               onClick={() => {
                 dispatch(commentPost({ _id: post.data._id, comment: comment }));
               }}
@@ -163,7 +182,7 @@ export function HomePagecards({ post }) {
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
 export function Homepage() {
@@ -174,10 +193,25 @@ export function Homepage() {
   }, []);
 
   return (
-    <>
-      {homePagePosts.map((post) => (
-        <HomePagecards key={post.data._id} post={post} />
-      ))}
-    </>
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "65% 35%",
+        height: "800px",
+        border: "solid 3px rgb(226, 53, 53)",
+        padding: "4px",
+        overflowY: "auto",
+      }}
+    >
+      <div style={{ overflowY: "auto" }}>
+        {homePagePosts.map((post) => (
+          <HomePagecards key={post.data._id} post={post} />
+        ))}
+      </div>
+      <div style={{ border: "3px solid rgb(21, 97, 237)", height: "500px" }}>
+        <h1>Notifications</h1>
+        <Notifications />
+      </div>
+    </div>
   );
 }

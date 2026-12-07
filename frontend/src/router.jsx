@@ -25,34 +25,43 @@ export function Navigation() {
     }
   }
   return (
-    <>
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "100px 1fr",
+        height: "70px",
+      }}
+    >
       <nav
         style={{
           display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          padding: "16px 32px",
+          flexDirection: "column",
+          height: "370px",
           backgroundColor: "#0f172a",
           color: "#ffffff",
         }}
       >
-        <h2 style={{ margin: 0 }}>FullStack</h2>
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <NavLink to="/home" style={navStyle}>
-            Home
-          </NavLink>
-          <NavLink to="/profile" style={navStyle}>
-            Profile
-          </NavLink>
-          <NavLink style={navStyle} onClick={handleClick}>
-            Logout
-          </NavLink>
-        </div>
+        <h3>MENU</h3>
+        <NavLink to="/home" style={navStyle}>
+          Home
+        </NavLink>
+        <NavLink to="/profile" style={navStyle}>
+          Profile
+        </NavLink>
+        <NavLink to="/activityLog" style={navStyle}>
+          Logs
+        </NavLink>
+        <NavLink to="/createPost" style={navStyle}>
+          CreatePost
+        </NavLink>
+        <NavLink style={navStyle} onClick={handleClick}>
+          Logout
+        </NavLink>
       </nav>
 
-      <main style={{ padding: "24px" }}>
+      <main style={{ padding: "10px" }}>
         <Outlet />
       </main>
-    </>
+    </div>
   );
 }

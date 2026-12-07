@@ -8,7 +8,6 @@ async function notifyer(userId, post, notification) {
     const usersId = await User.distinct("_id", {
       _id: { $ne: userId },
     });
-    console.log(userId);
     return { data, postId, usersId, time };
   }
   if (post.visibility === "Restricted") {
@@ -20,7 +19,6 @@ async function notifyer(userId, post, notification) {
 }
 async function getNotifications(req, res) {
   const userId = req.user._id;
-  console.log("Hi bruyh ");
   try {
     const userNotifications = await Notification.find(
       {
