@@ -35,7 +35,7 @@ async function postAccess2(req, res, next) {
       } else {
         return res.status(403).json({
           data: _id,
-          log: `${userDetails.userName} can't access this task`,
+          log: `Cant access this task`,
           error: "you cant access the task due to the owner policy",
         });
       }

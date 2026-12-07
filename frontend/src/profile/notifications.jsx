@@ -10,7 +10,7 @@ export function Notifications() {
     dispatch(fetchNotifications());
   }, []);
   return (
-    <>
+    <div>
       {notificationData.map((item) => {
         return (
           <div id={item._id}>
@@ -19,6 +19,6 @@ export function Notifications() {
           </div>
         );
       })}
-    </>
+    </div>
   );
 }

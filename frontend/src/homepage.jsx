@@ -13,7 +13,7 @@ export function HomePagecards({ post }) {
   );
   const dispatch = useDispatch();
   return (
-    <div style={{ overflowY: "auto" }}>
+    <div>
       <div
         key={post.data._id}
         style={{
@@ -82,7 +82,6 @@ export function HomePagecards({ post }) {
             <span style={{ marginLeft: "10px", outline: "3px solid black" }}>
               {post.data.likes?.count || 0} Likes
             </span>
-            {postData.postError ? <p>{postData.postError}</p> : ""}
           </div>
         </div>
         <div
@@ -208,7 +207,13 @@ export function Homepage() {
           <HomePagecards key={post.data._id} post={post} />
         ))}
       </div>
-      <div style={{ border: "3px solid rgb(21, 97, 237)", height: "500px" }}>
+      <div
+        style={{
+          border: "3px solid rgb(21, 97, 237)",
+          height: "500px",
+          overflowY: "auto",
+        }}
+      >
         <h1>Notifications</h1>
         <Notifications />
       </div>
