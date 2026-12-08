@@ -78,9 +78,16 @@ export function CreateTask() {
     );
   }
   return (
-    <>
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
+        gap: "20px",
+        alignItems: "start",
+        width: "100%",
+      }}
+    >
       <Formik
-        style={{ outline: "3px solid orange" }}
         initialValues={initialValues}
         validationSchema={validationSchema}
         onSubmit={onSubmit}
@@ -89,71 +96,176 @@ export function CreateTask() {
           style={{
             display: "flex",
             flexDirection: "column",
-            width: "50%",
-            gap: "5px",
-            outline: "3px solid yellow",
-            padding: "8px",
+            width: "100%",
+            minWidth: 0,
+            gap: "12px",
+
+            padding: "20px",
+            border: "1px solid #222222",
+            borderRadius: "10px",
+            backgroundColor: "#ffffff",
+            color: "#111111",
+            boxShadow: "0 3px 8px rgba(0,0,0,0.06)",
+            boxSizing: "border-box",
           }}
         >
           <Field
-            style={{ outline: "3px solid orange" }}
-            placeholder="enter title here"
+            style={{
+              padding: "11px",
+              border: "1px solid #222222",
+              borderRadius: "5px",
+              fontSize: "14px",
+              background: "#ffffff",
+              color: "#111111",
+            }}
+            placeholder="Enter title here"
             name="title"
-          ></Field>
-          <ErrorMessage name="title" />
+          />
+
+          <ErrorMessage
+            name="title"
+            component="div"
+            style={{ color: "#555555", fontSize: "12px" }}
+          />
+
           <Field
-            style={{ outline: "3px solid orange" }}
-            placeholder="description"
+            style={{
+              padding: "11px",
+              border: "1px solid #222222",
+              borderRadius: "5px",
+              fontSize: "14px",
+              minHeight: "110px",
+              resize: "vertical",
+              background: "#ffffff",
+              color: "#111111",
+            }}
+            placeholder="Write your description..."
             as="textarea"
-            row={5}
+            rows={5}
             name="description"
           />
-          <ErrorMessage name="description" />
-          <div style={{ display: "flex", outline: "3px dashed black" }}>
-            <label>Privacy</label>
-            <div>
+
+          <ErrorMessage
+            name="description"
+            component="div"
+            style={{ color: "#555555", fontSize: "12px" }}
+          />
+
+          {/* Privacy */}
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: "12px",
+
+              padding: "12px",
+              border: "1px solid #dddddd",
+              borderRadius: "6px",
+            }}
+          >
+            <strong style={{ minWidth: "90px" }}>Privacy</strong>
+
+            <label
+              style={{ display: "flex", alignItems: "center", gap: "5px" }}
+            >
               <Field type="radio" name="privacy" value="Public" />
-              <label>Public</label>
-            </div>
-            <div>
+              Public
+            </label>
+
+            <label
+              style={{ display: "flex", alignItems: "center", gap: "5px" }}
+            >
               <Field type="radio" name="privacy" value="Private" />
-              <label>Private</label>
-            </div>
-            <ErrorMessage name="privacy" />
+              Private
+            </label>
+
+            <ErrorMessage
+              name="privacy"
+              component="div"
+              style={{ color: "#555555", fontSize: "12px", width: "100%" }}
+            />
           </div>
-          <div style={{ display: "flex", outline: "3px dashed black" }}>
-            <label>Visibility</label>
-            <div>
-              <Field type="radio" name="visibility" value="Owner" />
-              <label>Owner</label>
-            </div>
-            <div>
-              <Field type="radio" name="visibility" value="Restricted" />
-              <label>Restricted</label>
-            </div>
-            <div>
-              <Field type="radio" name="visibility" value="Everyone" />
-              <label>Everyone</label>
-            </div>
-            <ErrorMessage name="visibility" />
+
+          {/* Visibility */}
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: "12px",
+
+              padding: "12px",
+              border: "1px solid #dddddd",
+              borderRadius: "6px",
+            }}
+          >
+            <strong style={{ minWidth: "90px" }}>Visibility</strong>
+
+            {["Owner", "Restricted", "Everyone"].map((value) => (
+              <label
+                key={value}
+                style={{ display: "flex", alignItems: "center", gap: "5px" }}
+              >
+                <Field type="radio" name="visibility" value={value} />
+                {value}
+              </label>
+            ))}
+
+            <ErrorMessage
+              name="visibility"
+              component="div"
+              style={{ color: "#555555", fontSize: "12px", width: "100%" }}
+            />
           </div>
-          <div style={{ display: "flex", outline: "3px dashed black" }}>
-            <label>Accessibility</label>
-            <div>
-              <Field type="radio" name="accessibility" value="Owner" />
-              <label>Owner</label>
-            </div>
-            <div>
-              <Field type="radio" name="accessibility" value="Restricted" />
-              <label>Restricted</label>
-            </div>
-            <div>
-              <Field type="radio" name="accessibility" value="Everyone" />
-              <label>Everyone</label>
-            </div>
-            <ErrorMessage name="accessibility" />
+
+          {/* Accessibility */}
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: "12px",
+
+              padding: "12px",
+              border: "1px solid #dddddd",
+              borderRadius: "6px",
+            }}
+          >
+            <strong style={{ minWidth: "90px" }}>Accessibility</strong>
+
+            {["Owner", "Restricted", "Everyone"].map((value) => (
+              <label
+                key={value}
+                style={{ display: "flex", alignItems: "center", gap: "5px" }}
+              >
+                <Field type="radio" name="accessibility" value={value} />
+                {value}
+              </label>
+            ))}
+
+            <ErrorMessage
+              name="accessibility"
+              component="div"
+              style={{ color: "#555555", fontSize: "12px", width: "100%" }}
+            />
           </div>
-          <button type="submit">Create</button>
+
+          <button
+            type="submit"
+            style={{
+              padding: "11px",
+              backgroundColor: "#111111",
+              color: "#ffffff",
+              border: "1px solid #111111",
+              borderRadius: "5px",
+              fontSize: "14px",
+              fontWeight: "600",
+              cursor: "pointer",
+            }}
+          >
+            Create Post
+          </button>
         </Form>
       </Formik>
 
@@ -164,83 +276,198 @@ export function CreateTask() {
           validationSchema={validationSchema2}
           initialValues={initialValues2}
         >
-          <Form style={{ outline: "3px solid blue" }}>
+          <Form
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "14px",
+              padding: "20px",
+              border: "1px solid #222222",
+              borderRadius: "10px",
+              background: "#ffffff",
+              color: "#111111",
+              boxShadow: "0 3px 8px rgba(0,0,0,0.06)",
+            }}
+          >
             {primaryForm?.visibility === "Restricted" ? (
-              <FieldArray name="visibleTo">
-                {({ push, remove, form: { values } }) => (
-                  <>
-                    {values.visibleTo.map((item, index) => (
-                      <div key={index}>
-                        <Field
-                          name={`visibleTo.${index}`}
-                          placeholder="Enter the UserName"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => {
-                            remove(index);
-                          }}
-                        >
-                          {" "}
-                          Remove
-                        </button>
-                      </div>
-                    ))}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        push("");
+              <div
+                style={{
+                  border: "1px solid #dddddd",
+                  borderRadius: "6px",
+                  padding: "14px",
+                }}
+              >
+                <h4 style={{ margin: "0 0 12px" }}>Visible To</h4>
+
+                <FieldArray name="visibleTo">
+                  {({ push, remove, form: { values } }) => (
+                    <div
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "10px",
+                        maxHeight: "250px",
+                        overflowY: "auto",
                       }}
                     >
-                      Add
-                    </button>
-                  </>
-                )}
-              </FieldArray>
+                      {values.visibleTo.map((item, index) => (
+                        <div
+                          key={index}
+                          style={{ display: "flex", gap: "8px" }}
+                        >
+                          <Field
+                            name={`visibleTo.${index}`}
+                            placeholder="Enter the username"
+                            style={{
+                              flex: 1,
+                              minWidth: 0,
+                              padding: "10px",
+                              border: "1px solid #222222",
+                              borderRadius: "5px",
+                              background: "#ffffff",
+                              color: "#111111",
+                            }}
+                          />
+
+                          <button
+                            type="button"
+                            onClick={() => remove(index)}
+                            style={{
+                              padding: "8px 12px",
+                              background: "#ffffff",
+                              color: "#111111",
+                              border: "1px solid #111111",
+                              borderRadius: "5px",
+                              cursor: "pointer",
+                            }}
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      ))}
+
+                      <button
+                        type="button"
+                        onClick={() => push("")}
+                        style={{
+                          padding: "9px 14px",
+                          background: "#ffffff",
+                          color: "#111111",
+                          border: "1px solid #111111",
+                          borderRadius: "5px",
+                          cursor: "pointer",
+                          alignSelf: "flex-start",
+                        }}
+                      >
+                        + Add User
+                      </button>
+                    </div>
+                  )}
+                </FieldArray>
+              </div>
             ) : (
               ""
             )}
+
             {primaryForm?.accessibility === "Restricted" ? (
-              <FieldArray name="accessibleTo">
-                {({ push, remove, form: { values } }) => (
-                  <>
-                    {values.accessibleTo.map((item, index) => (
-                      <div key={index}>
-                        <Field
-                          name={`accessibleTo.${index}`}
-                          placeholder="Enter the UserName"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => {
-                            remove(index);
-                          }}
-                        >
-                          {" "}
-                          Remove
-                        </button>
-                      </div>
-                    ))}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        push("");
+              <div
+                style={{
+                  border: "1px solid #dddddd",
+                  borderRadius: "6px",
+                  padding: "14px",
+                }}
+              >
+                <h4 style={{ margin: "0 0 12px" }}>Accessible To</h4>
+
+                <FieldArray name="accessibleTo">
+                  {({ push, remove, form: { values } }) => (
+                    <div
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "10px",
+                        maxHeight: "250px",
+                        overflowY: "auto",
                       }}
                     >
-                      Add
-                    </button>
-                  </>
-                )}
-              </FieldArray>
+                      {values.accessibleTo.map((item, index) => (
+                        <div
+                          key={index}
+                          style={{ display: "flex", gap: "8px" }}
+                        >
+                          <Field
+                            name={`accessibleTo.${index}`}
+                            placeholder="Enter the username"
+                            style={{
+                              flex: 1,
+                              minWidth: 0,
+                              padding: "10px",
+                              border: "1px solid #222222",
+                              borderRadius: "5px",
+                              background: "#ffffff",
+                              color: "#111111",
+                            }}
+                          />
+
+                          <button
+                            type="button"
+                            onClick={() => remove(index)}
+                            style={{
+                              padding: "8px 12px",
+                              background: "#ffffff",
+                              color: "#111111",
+                              border: "1px solid #111111",
+                              borderRadius: "5px",
+                              cursor: "pointer",
+                            }}
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      ))}
+
+                      <button
+                        type="button"
+                        onClick={() => push("")}
+                        style={{
+                          padding: "9px 14px",
+                          background: "#ffffff",
+                          color: "#111111",
+                          border: "1px solid #111111",
+                          borderRadius: "5px",
+                          cursor: "pointer",
+                          alignSelf: "flex-start",
+                        }}
+                      >
+                        + Add User
+                      </button>
+                    </div>
+                  )}
+                </FieldArray>
+              </div>
             ) : (
               ""
             )}
-            <button type="submit">Submit</button>
+
+            <button
+              type="submit"
+              style={{
+                padding: "11px",
+                background: "#111111",
+                color: "#ffffff",
+                border: "1px solid #111111",
+                borderRadius: "5px",
+                fontWeight: "600",
+                cursor: "pointer",
+              }}
+            >
+              Submit Changes
+            </button>
           </Form>
         </Formik>
       ) : (
         ""
       )}
-    </>
+    </div>
   );
 }

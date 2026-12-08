@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axiosInstance from "./axios";
-import { displayError } from "../Slices/errorSlice";
+import { displayError, displaySuccess } from "../Slices/errorSlice";
 export const fetchLogs = createAsyncThunk(
   "fetch/userLogs",
   async (values, thunkAPI) => {
@@ -45,6 +45,7 @@ export const commentPost = createAsyncThunk(
         values,
         { withCredentials: true },
       );
+      thunkAPI.dispatch(displaySuccess({ success: "Successfully Commented" }));
       return response.data;
     } catch (err) {
       console.log(err.message);
@@ -64,6 +65,7 @@ export const likePost = createAsyncThunk(
         values,
         { withCredentials: true },
       );
+      thunkAPI.dispatch(displaySuccess({ success: "Like was updated" }));
       return response.data.data;
     } catch (err) {
       console.log(err.message);
@@ -104,6 +106,7 @@ export const deleteMyPost = createAsyncThunk(
           withCredentials: true,
         },
       );
+      thunkAPI.dispatch(displaySuccess({ success: "Post Deleted" }));
       return response.data.data;
     } catch (err) {
       console.log(err.message);
@@ -122,6 +125,7 @@ export const createPost = createAsyncThunk(
       const response = await axiosInstance.post("/createPost", values, {
         withCredentials: true,
       });
+      thunkAPI.dispatch(displaySuccess({ success: "Post Created " }));
       return response.data.data;
     } catch (err) {
       console.log(err.message);
@@ -134,7 +138,7 @@ export const createPost = createAsyncThunk(
 );
 export const editPost = createAsyncThunk(
   "edit/myTasks",
-  async (values, thunkApi) => {
+  async (values, thunkAPI) => {
     try {
       console.log(values);
       const response = await axiosInstance.post(
@@ -144,6 +148,7 @@ export const editPost = createAsyncThunk(
           withCredentials: true,
         },
       );
+      thunkAPI.dispatch(displaySuccess({ success: "Post Edited" }));
       return response.data.data;
     } catch (err) {
       console.log(err.message);

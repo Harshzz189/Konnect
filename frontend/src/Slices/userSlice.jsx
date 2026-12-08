@@ -13,6 +13,13 @@ const logReducer = {
     state.activityLog = action.payload;
   },
 };
+const updateUser = {
+  currentUser: (state, action) => {
+    console.log(action.payload);
+    state.userName = action.payload.userName;
+    state.userId = action.payload._id;
+  },
+};
 const notificationReducer = {
   updateNotifications: (state, action) => {
     console.log(action.payload);
@@ -22,7 +29,7 @@ const notificationReducer = {
 const userSlice = createSlice({
   name: "userData",
   initialState,
-  reducers: { ...logReducer, ...notificationReducer },
+  reducers: { ...logReducer, ...notificationReducer, ...updateUser },
   extraReducers: (builder) => {
     builder
       .addCase(fetchLogs.fulfilled, (state, action) => {
@@ -30,10 +37,10 @@ const userSlice = createSlice({
         state.activityLog = action.payload.data.activityLog;
       })
       .addCase(fetchNotifications.fulfilled, (state, action) => {
-        console.log(action.payload);
         state.notificationData = action.payload;
       });
   },
 });
-export const { updateLogData, updateNotifications } = userSlice.actions;
+export const { updateLogData, updateNotifications, currentUser } =
+  userSlice.actions;
 export const userReducer = userSlice.reducer;

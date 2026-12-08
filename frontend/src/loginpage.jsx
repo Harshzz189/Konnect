@@ -4,8 +4,11 @@ import { ErrorMessage, Field, Form, Formik } from "formik";
 import * as yup from "yup";
 import { useNavigate } from "react-router";
 import { socket } from "./sockets/socketHandler";
+import { useDispatch } from "react-redux";
+import { currentUser } from "./Slices/userSlice";
 export function LoginPage() {
   const [isSignUp, setIsSignUp] = useState(false);
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   const initialValues = {
     email: "",
@@ -22,15 +25,16 @@ export function LoginPage() {
     password: yup.string().required("Password is Required"),
   });
   async function onSubmit(values) {
-    console.log(values);
     if (!isSignUp) {
       const userLogin = await axiosInstance.post(
         "/logIn",
         { email: values.email, password: values.password },
         { withCredentials: true },
       );
+      console.log(userLogin);
       if (userLogin.data.data) {
         socket.emit("joinRoom", userLogin.data.data._id);
+        dispatch(currentUser(userLogin.data.data));
         return navigate("/home");
       } else {
         return navigate("/login");
@@ -44,6 +48,7 @@ export function LoginPage() {
       });
       if (userSignUp.data.data) {
         socket.emit("joinRoom", userSignUp.data.data._id);
+        dispatch(currentUser(userSignUp.data.data));
         return navigate("/home");
       } else {
         return navigate("/login");

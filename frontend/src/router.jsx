@@ -4,14 +4,16 @@ export function Navigation() {
   const navigate = useNavigate();
   function navStyle({ isActive }) {
     return {
-      fontSize: "16px",
+      display: "flex",
+      alignItems: "center",
+      padding: "12px 14px",
+      borderRadius: "8px",
       textDecoration: "none",
-      padding: "10px 16px",
-      borderRadius: "6px",
-      color: isActive ? "#ffffff" : "#cbd5e1",
-      backgroundColor: isActive ? "#334155" : "transparent",
-      fontWeight: isActive ? "600" : "400",
-      transition: "0.2s ease",
+      fontSize: "14px",
+      fontWeight: isActive ? 600 : 400,
+      color: isActive ? "#FFFFFF" : "#B4B4B4",
+      background: isActive ? "#303030" : "transparent",
+      transition: "background 0.2s ease",
     };
   }
   async function handleClick() {
@@ -28,53 +30,101 @@ export function Navigation() {
     <div
       style={{
         display: "grid",
-        gridTemplateRows: "80px 1fr",
+        gridTemplateRows: "75px 1fr",
+        minHeight: "100vh",
+        background: "#171717",
+        color: "#ECECEC",
+        fontFamily:
+          'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
       }}
     >
+      {/* Header */}
       <div
         style={{
           display: "flex",
-          alignContent: "center",
+          alignItems: "center",
           justifyContent: "center",
+          background: "#171717",
+          color: "#ECECEC",
         }}
       >
-        <h1> KONNECT</h1>
+        <h1 style={{ fontSize: "28px", fontWeight: 600, margin: 0 }}>
+          KONNECT
+        </h1>
       </div>
+
+      {/* Main Layout */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "100px 1fr",
-          height: "70px",
+          gridTemplateColumns: "220px minmax(0, 1fr)",
+          minHeight: 0,
         }}
       >
+        {/* Sidebar */}
         <nav
           style={{
             display: "flex",
             flexDirection: "column",
-            height: "370px",
-            backgroundColor: "#0f172a",
-            color: "#ffffff",
+            minHeight: "calc(100vh - 75px)",
+            backgroundColor: "#212121",
+            color: "#ECECEC",
+            borderRight: "1px solid #424242",
+            padding: "16px 10px",
+            gap: "6px",
           }}
         >
-          <h3>MENU</h3>
+          <h3
+            style={{
+              fontSize: "16px",
+              fontWeight: 600,
+              padding: "8px 12px",
+              margin: "0 0 12px",
+              color: "#A1A1A1",
+            }}
+          >
+            MENU
+          </h3>
+
           <NavLink to="/home" style={navStyle}>
             Home
           </NavLink>
+
           <NavLink to="/profile" style={navStyle}>
             Profile
           </NavLink>
+
           <NavLink to="/activityLog" style={navStyle}>
             Logs
           </NavLink>
+
           <NavLink to="/createPost" style={navStyle}>
             CreatePost
           </NavLink>
-          <NavLink style={navStyle} onClick={handleClick}>
+
+          <div style={{ flex: 1 }} />
+
+          <NavLink
+            style={{
+              ...navStyle,
+              background: "#7F1D1D",
+              color: "#FFFFFF",
+              border: "1px solid #991B1B",
+              marginTop: "auto",
+            }}
+            onClick={handleClick}
+          >
             Logout
           </NavLink>
         </nav>
 
-        <main style={{ padding: "10px" }}>
+        <main
+          style={{
+            minWidth: 0,
+            background: "#171717",
+            color: "#ECECEC",
+          }}
+        >
           <Outlet />
         </main>
       </div>

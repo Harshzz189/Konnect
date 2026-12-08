@@ -5,12 +5,16 @@ import { fetchPosts, likePost, commentPost } from "./Thunk/apiThunk";
 import { Notifications } from "./profile/notifications";
 export function HomePagecards({ post }) {
   const [comment, setComment] = useState("");
-  const [like, setlike] = useState(false);
+  const userData = useSelector((state) => state.userData);
   const postData = useSelector((state) =>
     state.homePage.posts.find(
       (Post) => Post.data._id.toString() === post.data._id.toString(),
     ),
   );
+  const like = postData.data.likes.usersId.find(
+    (id) => id.toString() === userData.userId.toString(),
+  );
+  console.log(postData.data.likes.usersId, userData.userId, userData.userName);
   const dispatch = useDispatch();
   return (
     <div>
@@ -18,60 +22,94 @@ export function HomePagecards({ post }) {
         key={post.data._id}
         style={{
           display: "grid",
-          gridTemplateColumns: "55% 35%",
+          gridTemplateColumns: "55% 45%",
           height: "380px",
-          border: "1px solid #d1d5db",
           borderRadius: "12px",
           overflow: "hidden",
-          boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
-          border: "3px solid rgb(21, 237, 61)",
           padding: "4px",
+          backgroundColor: "#212121",
+          color: "#ECECEC",
+          boxShadow: "0 2px 8px rgba(0,0,0,0.25)",
+          fontFamily:
+            'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+          fontSize: "15px",
+          lineHeight: 1.6,
         }}
       >
         <div
           style={{
-            backgroundColor: "#f3f4f6",
-            padding: "20px",
+            backgroundColor: "#212121",
+            padding: "16px",
             display: "flex",
             flexDirection: "column",
             minHeight: 0,
-            borderRight: "1px solid #d1d5db",
-            border: "3px solid rgb(183, 21, 237)",
+            borderRight: "1px solid #424242",
           }}
         >
           <div
             style={{
               flex: 1,
               overflowY: "auto",
+              overflowX: "hidden",
+              scrollbarWidth: "none",
+              msOverflowStyle: "none",
               minHeight: 0,
               paddingRight: "8px",
-              outline: "3px solid yellow",
             }}
           >
-            <h3 style={{ outline: "3px solid black" }}>{post.data.title}</h3>
+            <h3
+              style={{
+                fontSize: "18px",
+                fontWeight: 600,
+                margin: "0 0 12px",
+                overflowWrap: "anywhere",
+                color: "#ECECEC",
+              }}
+            >
+              {post.data.title}
+            </h3>
 
-            <p style={{ outline: "3px solid black" }}>
+            <p
+              style={{
+                lineHeight: 1.6,
+                overflowWrap: "anywhere",
+                color: "#ECECEC",
+              }}
+            >
               {post.data.description}
             </p>
 
-            <p style={{ outline: "3px solid black" }}>
-              <strong>Posted by:</strong> {post.data.createdBy?.userName}
+            <p style={{ fontSize: "14px", color: "#B4B4B4" }}>
+              <strong style={{ color: "#ECECEC" }}>Posted by:</strong>{" "}
+              {post.data.createdBy?.userName}
             </p>
 
-            <small style={{ outline: "3px solid black" }}>
+            <small style={{ color: "#8E8E8E", fontSize: "12px" }}>
               {new Date(post.data.createdAt).toLocaleString("en-IN")}
             </small>
           </div>
+
           <div
             style={{
-              borderTop: "1px solid #d1d5db",
+              borderTop: "1px solid #424242",
               paddingTop: "12px",
               flexShrink: 0,
-              outline: "3px solid pink",
+              display: "flex",
+              alignItems: "center",
+              gap: "10px",
             }}
           >
             <button
-              style={{ outline: "3px solid black" }}
+              style={{
+                background: "#ECECEC",
+                color: "#171717",
+                border: "1px solid #ECECEC",
+                padding: "7px 14px",
+                borderRadius: "6px",
+                cursor: "pointer",
+                fontSize: "14px",
+                fontWeight: 500,
+              }}
               onClick={() => {
                 dispatch(likePost({ _id: post.data._id }));
               }}
@@ -79,58 +117,78 @@ export function HomePagecards({ post }) {
               {like ? "DisLike" : "Like"}
             </button>
 
-            <span style={{ marginLeft: "10px", outline: "3px solid black" }}>
+            <span
+              style={{ marginLeft: "10px", color: "#B4B4B4", fontSize: "14px" }}
+            >
               {post.data.likes?.count || 0} Likes
             </span>
           </div>
         </div>
+
         <div
           style={{
-            backgroundColor: "#e5e7eb",
-            padding: "20px",
-            display: "flex",
-            flexDirection: "column",
+            backgroundColor: "#171717",
+            display: "grid",
+            gridTemplateRows: "45px minmax(0, 1fr) 60px",
             minHeight: 0,
-            outline: "3px solid lightBlue",
+            padding: "8px",
           }}
         >
           <h3
             style={{
-              marginTop: 0,
+              margin: 0,
               flexShrink: 0,
-              outline: "3px dashed black",
+              fontSize: "17px",
+              fontWeight: 600,
+              color: "#ECECEC",
+              borderBottom: "1px solid #424242",
+              paddingBottom: "8px",
             }}
           >
             Comments
           </h3>
+
           <div
+            className="hide-scrollbar"
             style={{
-              flex: 1,
               overflowY: "auto",
               minHeight: 0,
-              paddingRight: "8px",
-              outline: "3px dashed black",
+              padding: "8px 5px",
             }}
           >
             {post.data.comments?.map((comment) => (
               <div
                 key={comment._id}
                 style={{
-                  backgroundColor: "#f9fafb",
-                  outline: "3px solid yellow",
+                  backgroundColor: "#212121",
                   marginBottom: "10px",
+                  padding: "10px",
+                  border: "1px solid #424242",
+                  borderRadius: "8px",
+                  overflowWrap: "anywhere",
                 }}
               >
-                <p style={{ margin: "0 0 8px", overflowWrap: "anywhere" }}>
+                <p
+                  style={{
+                    margin: "0 0 8px",
+                    lineHeight: 1.5,
+                    color: "#ECECEC",
+                    fontSize: "14px",
+                  }}
+                >
                   {comment.comment}
                 </p>
 
-                <strong style={{ color: "#4b5563" }}>{comment.userName}</strong>
+                <strong style={{ color: "#B4B4B4", fontSize: "13px" }}>
+                  {comment.userName}
+                </strong>
+
                 <p
                   style={{
                     fontSize: "12px",
-                    color: "#6b7280",
+                    color: "#8E8E8E",
                     marginBottom: 0,
+                    marginTop: "4px",
                   }}
                 >
                   {new Date(comment.time).toLocaleString("en-IN", {
@@ -145,33 +203,51 @@ export function HomePagecards({ post }) {
               </div>
             ))}
           </div>
+
           <div
             style={{
-              outline: "3px solid green",
-              borderTop: "1px solid #d1d5db",
-              paddingTop: "12px",
+              borderTop: "1px solid #424242",
               flexShrink: 0,
               display: "flex",
+              alignItems: "center",
               gap: "8px",
+              width: "100%",
+              paddingTop: "8px",
+              minWidth: 0,
             }}
           >
             <input
               onChange={(e) => {
                 setComment(e.target.value);
               }}
+              value={comment}
               type="text"
               placeholder="Write a comment..."
               style={{
                 flex: 1,
                 minWidth: 0,
                 padding: "9px",
-                outline: "3px dashed pink",
-                border: "1px solid #d1d5db",
-                borderRadius: "6px",
+                border: "1px solid #424242",
+                borderRadius: "8px",
+                background: "#2A2A2A",
+                color: "#ECECEC",
+                boxSizing: "border-box",
+                fontSize: "14px",
               }}
             />
+
             <button
-              style={{ outline: "3px solid orange" }}
+              style={{
+                minWidth: "40px",
+                background: "#ECECEC",
+                color: "#171717",
+                border: "1px solid #ECECEC",
+                borderRadius: "6px",
+                padding: "8px",
+                cursor: "pointer",
+                fontSize: "14px",
+                fontWeight: 500,
+              }}
               onClick={() => {
                 dispatch(commentPost({ _id: post.data._id, comment: comment }));
               }}
@@ -197,25 +273,28 @@ export function Homepage() {
         display: "grid",
         gridTemplateColumns: "65% 35%",
         height: "750px",
-        border: "solid 3px rgb(226, 53, 53)",
         padding: "4px",
-        overflowY: "auto",
       }}
     >
-      <div style={{ overflowY: "auto" }}>
+      <div className="hide-scrollbar" style={{ overflowY: "auto" }}>
         {homePagePosts.map((post) => (
           <HomePagecards key={post.data._id} post={post} />
         ))}
       </div>
-      <div
-        style={{
-          border: "3px solid rgb(21, 97, 237)",
-          height: "500px",
-          overflowY: "auto",
-        }}
-      >
+      <div>
         <h1>Notifications</h1>
-        <Notifications />
+        <div
+          className="hide-scrollbar"
+          style={{
+            height: "650px",
+            overflowY: "auto",
+            overflowX: "hidden",
+            scrollbarWidth: "none",
+            msOverflowStyle: "none",
+          }}
+        >
+          <Notifications />
+        </div>
       </div>
     </div>
   );
