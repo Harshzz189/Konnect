@@ -5,7 +5,9 @@ export const handleNewPost = (post) => (dispatch, getState) => {
   const state = getState();
   const userId = state.userData.userId;
 
-  const isUsersPost = post.visibleTo?.includes(userId);
+  const isUsersPost = post.visibleTo?.some(
+    (item) => item._id.toString() === userId.toString(),
+  );
 
   if (post.visibility === "Everyone" || isUsersPost) {
     socket.emit("joinRoom", post._id);
