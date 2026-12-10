@@ -69,7 +69,6 @@ async function commentPost(req, res) {
 async function createPost(req, res) {
   const userId = req.user._id;
   const userName = req.user.userName;
-  console.log(userId);
   const {
     title,
     description,
@@ -456,7 +455,6 @@ async function fetchLogs(req, res) {
     const sortedLogs = userLogs.activityLog.sort(
       (a, b) => new Date(b.time) - new Date(a.time),
     );
-    console.log(userLogs);
     return res.status(200).json({ data: sortedLogs, error: null });
   } catch (err) {
     console.log(err.message);

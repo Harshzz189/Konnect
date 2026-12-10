@@ -97,11 +97,9 @@ postEvents.on("updateDislike", (values) => {
 });
 
 postEvents.on("updateLike", (values) => {
-  console.log("updated Like socket");
   io.to(values.postId).emit("updateLikeFE", values.data);
 });
 postEvents.on("editedPost", (values) => {
-  console.log("edit post socket");
   io.to(values.postId).emit("editedPostFE", values.data);
 });
 postEvents.on("deletedPost", (values) => {
@@ -117,7 +115,6 @@ postEvents.on("updateLog", (values) => {
   io.to(values.userId).emit("updateLogsFE", values.data);
 });
 postEvents.on("postNotification", (values) => {
-  console.log(values.notifications.postId, "Hi bruh");
   io.to(values.notifications.postId)
     .except(values.userId)
     .emit("updateNotificationsFE", {
