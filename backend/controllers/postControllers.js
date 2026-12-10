@@ -136,7 +136,7 @@ async function createPost(req, res) {
       },
       { returnDocument: true },
     );
-    if (!visibility === "Owner") {
+    if (visibility !== "Owner") {
       const notifications = await notifyer(
         userId,
         newTask,
@@ -371,7 +371,7 @@ async function editPost(req, res) {
         },
         { returnDocument: true },
       );
-      if (!visibility === "Owner") {
+      if (visibility !== "Owner") {
         const notifications = await notifyer(
           userId,
           updatedPost,

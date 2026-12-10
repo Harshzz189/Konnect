@@ -118,9 +118,9 @@ postEvents.on("postNotification", (values) => {
   io.to(values.notifications.postId)
     .except(values.userId)
     .emit("updateNotificationsFE", {
-      _id: values.notifications.postId || null,
-      data: values.notifications.data || null,
-      time: values.notifications.time || null,
+      _id: values.notifications.postId,
+      data: values.notifications.data,
+      time: values.notifications.time,
     });
 });
 app.set("io", io);
