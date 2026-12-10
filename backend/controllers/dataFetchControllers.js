@@ -27,7 +27,9 @@ async function getPosts(req, res) {
 async function getMyPosts(req, res) {
   const userId = req.user._id;
   try {
-    const myTasks = await Posts.find({ createdBy: userId });
+    const myTasks = await Posts.find({ createdBy: userId }).sort({
+      createdAt: -1,
+    });
     return res.status(200).json({
       data: myTasks,
       task: "user fetched his ownershipped tasks",

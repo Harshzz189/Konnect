@@ -18,6 +18,7 @@ const getError = {
     state.mount = false;
   },
   displaySuccess: (state, action) => {
+    console.log(action.payload);
     state.error = "";
     state.success = action.payload.success;
     state.mount = true;

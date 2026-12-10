@@ -9,6 +9,7 @@ import {
   updatePostComment,
 } from "../Slices/homePageSlice";
 import { updateLogData, updateNotifications } from "../Slices/userSlice";
+import { displaySuccess } from "../Slices/errorSlice";
 export const socket = io(import.meta.env.VITE_API_URL, {
   withCredentials: true,
 });
@@ -34,6 +35,7 @@ export function SocketHandler() {
       dispatch(updateLogData(values));
     }
     function updateUserNotifications(values) {
+      dispatch(displaySuccess({ success: values.data }));
       dispatch(updateNotifications(values));
     }
     function updateNewPost(values) {

@@ -148,14 +148,29 @@ export const editPost = createAsyncThunk(
           withCredentials: true,
         },
       );
-      thunkAPI.dispatch(displaySuccess({ success: "Post Edited" }));
+      console.log(response.data.error);
+      if (response.data.error) {
+        let string = "";
+        response.data.error.map((item) => {
+          string += ` ${item}`;
+        });
+        console.log({ ...string });
+        thunkAPI.dispatch(
+          displaySuccess({
+            success: `Post Edited following Usernames${string}  didnt exist/already assinged  `,
+          }),
+        );
+      } else {
+        thunkAPI.dispatch(displaySuccess({ success: "Post Edited" }));
+      }
+
       return response.data.data;
     } catch (err) {
       console.log(err.message);
       thunkAPI.dispatch(
         displayError({ error: err?.response?.data || "Post Editing Failed" }),
       );
-      return thunkApi.rejectWithValue(err.response.data);
+      return thunkAPI.rejectWithValue(err.response.data);
     }
   },
 );

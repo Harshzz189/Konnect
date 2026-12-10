@@ -14,61 +14,113 @@ export function Notifications() {
       style={{
         display: "flex",
         flexDirection: "column",
-        gap: "12px",
-        padding: "12px",
-        background: "#171717",
-        color: "#ECECEC",
+        gap: "10px",
+        padding: "4px 2px",
+        background: "#111111",
+        color: "#F5F5F5",
         fontFamily:
           'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-        fontSize: "15px",
+        fontSize: "14px",
         lineHeight: 1.6,
       }}
     >
-      {notificationData.map((item) => {
-        return (
-          <div
-            key={item._id}
+      {notificationData.length === 0 ? (
+        <div
+          style={{
+            width: "100%",
+            minHeight: "260px",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "12px",
+            padding: "32px 20px",
+            background: "#111111",
+            color: "#F5F5F5",
+            border: "1px solid #303030",
+            borderRadius: "12px",
+            boxSizing: "border-box",
+            textAlign: "center",
+            fontFamily:
+              'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+          }}
+        >
+          <h3
             style={{
-              border: "1px solid #424242",
-              borderRadius: "8px",
-              padding: "14px",
-              background: "#212121",
-              boxShadow: "0 1px 3px rgba(0,0,0,0.2)",
-              overflowWrap: "anywhere",
+              margin: 0,
+              fontSize: "19px",
+              fontWeight: 650,
+              color: "#FFFFFF",
             }}
           >
-            <p
-              style={{
-                margin: "0 0 10px",
-                lineHeight: 1.5,
-                fontSize: "14px",
-                color: "#ECECEC",
-              }}
-            >
-              {item.data}
-            </p>
+            You're All Caught Up
+          </h3>
 
-            <p
+          <p
+            style={{
+              margin: 0,
+              maxWidth: "420px",
+              fontSize: "14px",
+              lineHeight: 1.7,
+              color: "#999999",
+            }}
+          >
+            No notifications at the moment. When there's something new to share
+            with you, it'll appear here.
+          </p>
+        </div>
+      ) : (
+        notificationData.map((item) => {
+          return (
+            <div
+              key={item._id}
               style={{
-                margin: 0,
-                fontSize: "12px",
-                color: "#8E8E8E",
-                borderTop: "1px solid #424242",
-                paddingTop: "8px",
+                border: "1px solid #333333",
+                borderRadius: "9px",
+                padding: "13px 14px",
+                background: "#181818",
+                boxShadow: "0 2px 5px rgba(0,0,0,0.15)",
+                overflowWrap: "anywhere",
+                transition: "background 0.2s ease",
               }}
             >
-              {new Date(item.time).toLocaleString("en-IN", {
-                day: "2-digit",
-                month: "short",
-                year: "numeric",
-                hour: "2-digit",
-                minute: "2-digit",
-                hour12: true,
-              })}
-            </p>
-          </div>
-        );
-      })}
+              <p
+                style={{
+                  margin: "0 0 12px",
+                  lineHeight: 1.6,
+                  fontSize: "13px",
+                  fontWeight: 450,
+                  color: "#E5E5E5",
+                  letterSpacing: "0.05px",
+                }}
+              >
+                {item.data}
+              </p>
+
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: "11px",
+                  fontWeight: 500,
+                  color: "#888888",
+                  borderTop: "1px solid #303030",
+                  paddingTop: "9px",
+                  lineHeight: 1.5,
+                }}
+              >
+                {new Date(item.time).toLocaleString("en-IN", {
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  hour12: true,
+                })}
+              </p>
+            </div>
+          );
+        })
+      )}
     </div>
   );
 }

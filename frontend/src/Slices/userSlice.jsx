@@ -23,7 +23,7 @@ const updateUser = {
 const notificationReducer = {
   updateNotifications: (state, action) => {
     console.log(action.payload);
-    state.notificationData.push(action.payload);
+    state.notificationData.unshift(action.payload);
   },
 };
 const userSlice = createSlice({
@@ -34,7 +34,7 @@ const userSlice = createSlice({
     builder
       .addCase(fetchLogs.fulfilled, (state, action) => {
         console.log(action.payload.data);
-        state.activityLog = action.payload.data.activityLog;
+        state.activityLog = action.payload.data;
       })
       .addCase(fetchNotifications.fulfilled, (state, action) => {
         state.notificationData = action.payload;

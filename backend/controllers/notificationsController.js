@@ -25,7 +25,7 @@ async function getNotifications(req, res) {
         usersId: { $in: [userId] },
       },
       { usersId: 0 },
-    );
+    ).sort({ time: -1 });
     return res.status(200).json({ data: userNotifications, error: null });
   } catch (err) {
     console.log(err.message);

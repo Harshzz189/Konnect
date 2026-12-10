@@ -285,10 +285,19 @@ async function editPost(req, res) {
             { userName },
             { _id: true, userName: true },
           );
-          if (response) {
-            visibleUserData.push(response);
-          } else {
+
+          if (!response) {
             errorData.push(userName);
+          }
+
+          const alreadyExists =
+            postExists.visibleTo.some((user) => user.userName === userName) &&
+            visibleUserData.some((user) => user.userName === userName);
+
+          if (alreadyExists) {
+            errorData.push(userName);
+          } else {
+            visibleUserData.push(response);
           }
         }
       }
@@ -298,10 +307,25 @@ async function editPost(req, res) {
             { userName },
             { _id: true, userName: true },
           );
-          if (response) {
-            accessibleUserData.push(response);
+
+          if (!response) {
+            if (!errorData.includes(userName)) {
+              errorData.push(userName);
+            }
+            continue;
+          }
+
+          const alreadyExists =
+            postExists.accessibleTo.some(
+              (user) => user.userName === userName,
+            ) && accessibleUserData.some((user) => user.userName === userName);
+
+          if (alreadyExists) {
+            if (!errorData.includes(userName)) {
+              errorData.push(userName);
+            }
           } else {
-            errorData.push(userName);
+            accessibleUserData.push(response);
           }
         }
       }
@@ -355,7 +379,7 @@ async function editPost(req, res) {
       return res.status(200).json({
         data: updatedPost,
         log: "Post Edited succesfully",
-        error: null,
+        error: errorData.length !== 0 ? errorData : null,
       });
     }
   } catch (err) {
@@ -413,8 +437,15 @@ async function deletePost(req, res) {
 async function fetchLogs(req, res) {
   const userId = req.user._id;
   try {
-    const userLogs = await User.findById(userId, { activityLog: 1 });
-    return res.status(200).json({ data: userLogs, error: null });
+    const userLogs = await User.findById(userId, {
+      _id: 0,
+      activityLog: 1,
+    });
+    const sortedLogs = userLogs.activityLog.sort(
+      (a, b) => new Date(b.time) - new Date(a.time),
+    );
+    console.log(userLogs);
+    return res.status(200).json({ data: sortedLogs, error: null });
   } catch (err) {
     console.log(err.message);
     return res

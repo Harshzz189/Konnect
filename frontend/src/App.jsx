@@ -11,7 +11,6 @@ import { ErrorNotifier } from "./errorNotification";
 function App() {
   return (
     <>
-      <ErrorNotifier />
       <SocketHandler />
       <Routes>
         <Route path="/login" element={<LoginPage />}></Route>
@@ -20,6 +19,7 @@ function App() {
           element={
             <ProtectedRoute>
               <Navigation />
+              <ErrorNotifier />
             </ProtectedRoute>
           }
         >

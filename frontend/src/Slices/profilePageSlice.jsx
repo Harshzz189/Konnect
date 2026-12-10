@@ -15,7 +15,6 @@ const profilePageSlice = createSlice({
         console.log(action.payload);
         state.posts = [];
         action.payload.map((post) => {
-          console.log(post);
           state.posts.push({ data: post, postError: null });
         });
       })
@@ -38,12 +37,6 @@ const profilePageSlice = createSlice({
           (item) => item.data._id === action.payload._id,
         );
         state.posts[index].data = action.payload;
-      })
-      .addCase(editPost.rejected, (state, action) => {
-        const index = state.posts.findIndex(
-          (item) => item.data._id === action.payload.data,
-        );
-        state.posts[index].postError = action.payload.error;
       });
   },
 });

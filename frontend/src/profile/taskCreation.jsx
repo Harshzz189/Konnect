@@ -81,10 +81,18 @@ export function CreateTask() {
     <div
       style={{
         display: "grid",
-        gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
-        gap: "20px",
-        alignItems: "start",
+        gridTemplateColumns:
+          primaryForm?.visibility === "Restricted" ||
+          primaryForm?.accessibility === "Restricted"
+            ? "repeat(2, minmax(0, 1fr))"
+            : "minmax(0, 1fr)",
+        gap: "18px",
+        alignItems: "stretch",
         width: "100%",
+        minWidth: 0,
+        boxSizing: "border-box",
+        fontFamily:
+          'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
       }}
     >
       <Formik
@@ -98,25 +106,28 @@ export function CreateTask() {
             flexDirection: "column",
             width: "100%",
             minWidth: 0,
-            gap: "12px",
-
+            height: "100%",
+            gap: "14px",
             padding: "20px",
-            border: "1px solid #222222",
-            borderRadius: "10px",
-            backgroundColor: "#ffffff",
-            color: "#111111",
-            boxShadow: "0 3px 8px rgba(0,0,0,0.06)",
+            border: "1px solid #303030",
+            borderRadius: "12px",
+            backgroundColor: "#111111",
+            color: "#F5F5F5",
+            boxShadow: "0 4px 12px rgba(0,0,0,0.18)",
             boxSizing: "border-box",
           }}
         >
           <Field
             style={{
-              padding: "11px",
-              border: "1px solid #222222",
-              borderRadius: "5px",
+              width: "100%",
+              padding: "11px 12px",
+              border: "1px solid #383838",
+              borderRadius: "7px",
               fontSize: "14px",
-              background: "#ffffff",
-              color: "#111111",
+              background: "#191919",
+              color: "#F5F5F5",
+              boxSizing: "border-box",
+              outline: "none",
             }}
             placeholder="Enter title here"
             name="title"
@@ -125,30 +136,35 @@ export function CreateTask() {
           <ErrorMessage
             name="title"
             component="div"
-            style={{ color: "#555555", fontSize: "12px" }}
+            style={{ color: "#F87171", fontSize: "12px" }}
           />
 
           <Field
             style={{
-              padding: "11px",
-              border: "1px solid #222222",
-              borderRadius: "5px",
+              width: "100%",
+              padding: "11px 12px",
+              border: "1px solid #383838",
+              borderRadius: "7px",
               fontSize: "14px",
-              minHeight: "110px",
-              resize: "vertical",
-              background: "#ffffff",
-              color: "#111111",
+              height: "90px",
+              minHeight: "90px",
+              maxHeight: "90px",
+              resize: "none",
+              background: "#191919",
+              color: "#F5F5F5",
+              boxSizing: "border-box",
+              outline: "none",
             }}
             placeholder="Write your description..."
             as="textarea"
-            rows={5}
+            rows={4}
             name="description"
           />
 
           <ErrorMessage
             name="description"
             component="div"
-            style={{ color: "#555555", fontSize: "12px" }}
+            style={{ color: "#F87171", fontSize: "12px" }}
           />
 
           {/* Privacy */}
@@ -157,24 +173,27 @@ export function CreateTask() {
               display: "flex",
               flexWrap: "wrap",
               alignItems: "center",
-              gap: "12px",
-
-              padding: "12px",
-              border: "1px solid #dddddd",
-              borderRadius: "6px",
+              gap: "14px",
+              padding: "13px",
+              border: "1px solid #303030",
+              borderRadius: "8px",
+              background: "#151515",
+              fontSize: "13px",
             }}
           >
-            <strong style={{ minWidth: "90px" }}>Privacy</strong>
+            <strong style={{ minWidth: "90px", color: "#D4D4D4" }}>
+              Privacy
+            </strong>
 
             <label
-              style={{ display: "flex", alignItems: "center", gap: "5px" }}
+              style={{ display: "flex", alignItems: "center", gap: "6px" }}
             >
               <Field type="radio" name="privacy" value="Public" />
               Public
             </label>
 
             <label
-              style={{ display: "flex", alignItems: "center", gap: "5px" }}
+              style={{ display: "flex", alignItems: "center", gap: "6px" }}
             >
               <Field type="radio" name="privacy" value="Private" />
               Private
@@ -183,7 +202,7 @@ export function CreateTask() {
             <ErrorMessage
               name="privacy"
               component="div"
-              style={{ color: "#555555", fontSize: "12px", width: "100%" }}
+              style={{ color: "#F87171", fontSize: "12px", width: "100%" }}
             />
           </div>
 
@@ -193,19 +212,22 @@ export function CreateTask() {
               display: "flex",
               flexWrap: "wrap",
               alignItems: "center",
-              gap: "12px",
-
-              padding: "12px",
-              border: "1px solid #dddddd",
-              borderRadius: "6px",
+              gap: "14px",
+              padding: "13px",
+              border: "1px solid #303030",
+              borderRadius: "8px",
+              background: "#151515",
+              fontSize: "13px",
             }}
           >
-            <strong style={{ minWidth: "90px" }}>Visibility</strong>
+            <strong style={{ minWidth: "90px", color: "#D4D4D4" }}>
+              Visibility
+            </strong>
 
             {["Owner", "Restricted", "Everyone"].map((value) => (
               <label
                 key={value}
-                style={{ display: "flex", alignItems: "center", gap: "5px" }}
+                style={{ display: "flex", alignItems: "center", gap: "6px" }}
               >
                 <Field type="radio" name="visibility" value={value} />
                 {value}
@@ -215,7 +237,7 @@ export function CreateTask() {
             <ErrorMessage
               name="visibility"
               component="div"
-              style={{ color: "#555555", fontSize: "12px", width: "100%" }}
+              style={{ color: "#F87171", fontSize: "12px", width: "100%" }}
             />
           </div>
 
@@ -225,19 +247,22 @@ export function CreateTask() {
               display: "flex",
               flexWrap: "wrap",
               alignItems: "center",
-              gap: "12px",
-
-              padding: "12px",
-              border: "1px solid #dddddd",
-              borderRadius: "6px",
+              gap: "14px",
+              padding: "13px",
+              border: "1px solid #303030",
+              borderRadius: "8px",
+              background: "#151515",
+              fontSize: "13px",
             }}
           >
-            <strong style={{ minWidth: "90px" }}>Accessibility</strong>
+            <strong style={{ minWidth: "90px", color: "#D4D4D4" }}>
+              Accessibility
+            </strong>
 
             {["Owner", "Restricted", "Everyone"].map((value) => (
               <label
                 key={value}
-                style={{ display: "flex", alignItems: "center", gap: "5px" }}
+                style={{ display: "flex", alignItems: "center", gap: "6px" }}
               >
                 <Field type="radio" name="accessibility" value={value} />
                 {value}
@@ -247,21 +272,23 @@ export function CreateTask() {
             <ErrorMessage
               name="accessibility"
               component="div"
-              style={{ color: "#555555", fontSize: "12px", width: "100%" }}
+              style={{ color: "#F87171", fontSize: "12px", width: "100%" }}
             />
           </div>
 
           <button
             type="submit"
             style={{
-              padding: "11px",
-              backgroundColor: "#111111",
-              color: "#ffffff",
-              border: "1px solid #111111",
-              borderRadius: "5px",
+              marginTop: "auto",
+              padding: "12px",
+              backgroundColor: "#FFFFFF",
+              color: "#111111",
+              border: "1px solid #FFFFFF",
+              borderRadius: "7px",
               fontSize: "14px",
-              fontWeight: "600",
+              fontWeight: 650,
               cursor: "pointer",
+              transition: "0.2s",
             }}
           >
             Create Post
@@ -280,24 +307,41 @@ export function CreateTask() {
             style={{
               display: "flex",
               flexDirection: "column",
+              width: "100%",
+              minWidth: 0,
+              height: "100%",
               gap: "14px",
               padding: "20px",
-              border: "1px solid #222222",
-              borderRadius: "10px",
-              background: "#ffffff",
-              color: "#111111",
-              boxShadow: "0 3px 8px rgba(0,0,0,0.06)",
+              border: "1px solid #303030",
+              borderRadius: "12px",
+              background: "#111111",
+              color: "#F5F5F5",
+              boxShadow: "0 4px 12px rgba(0,0,0,0.18)",
+              boxSizing: "border-box",
             }}
           >
             {primaryForm?.visibility === "Restricted" ? (
               <div
                 style={{
-                  border: "1px solid #dddddd",
-                  borderRadius: "6px",
+                  border: "1px solid #303030",
+                  borderRadius: "8px",
                   padding: "14px",
+                  background: "#151515",
+                  display: "flex",
+                  flexDirection: "column",
+                  flex: 1,
+                  minHeight: 0,
                 }}
               >
-                <h4 style={{ margin: "0 0 12px" }}>Visible To</h4>
+                <h4
+                  style={{
+                    margin: "0 0 12px",
+                    fontSize: "14px",
+                    color: "#F5F5F5",
+                  }}
+                >
+                  Visible To
+                </h4>
 
                 <FieldArray name="visibleTo">
                   {({ push, remove, form: { values } }) => (
@@ -306,14 +350,14 @@ export function CreateTask() {
                         display: "flex",
                         flexDirection: "column",
                         gap: "10px",
-                        maxHeight: "250px",
+                        minHeight: 0,
                         overflowY: "auto",
                       }}
                     >
                       {values.visibleTo.map((item, index) => (
                         <div
                           key={index}
-                          style={{ display: "flex", gap: "8px" }}
+                          style={{ display: "flex", gap: "8px", minWidth: 0 }}
                         >
                           <Field
                             name={`visibleTo.${index}`}
@@ -321,11 +365,13 @@ export function CreateTask() {
                             style={{
                               flex: 1,
                               minWidth: 0,
-                              padding: "10px",
-                              border: "1px solid #222222",
-                              borderRadius: "5px",
-                              background: "#ffffff",
-                              color: "#111111",
+                              padding: "11px",
+                              border: "1px solid #383838",
+                              borderRadius: "7px",
+                              background: "#191919",
+                              color: "#F5F5F5",
+                              fontSize: "13px",
+                              boxSizing: "border-box",
                             }}
                           />
 
@@ -333,12 +379,13 @@ export function CreateTask() {
                             type="button"
                             onClick={() => remove(index)}
                             style={{
-                              padding: "8px 12px",
-                              background: "#ffffff",
-                              color: "#111111",
-                              border: "1px solid #111111",
-                              borderRadius: "5px",
+                              padding: "9px 12px",
+                              background: "#251515",
+                              color: "#F87171",
+                              border: "1px solid #512626",
+                              borderRadius: "7px",
                               cursor: "pointer",
+                              fontSize: "12px",
                             }}
                           >
                             Remove
@@ -351,12 +398,13 @@ export function CreateTask() {
                         onClick={() => push("")}
                         style={{
                           padding: "9px 14px",
-                          background: "#ffffff",
-                          color: "#111111",
-                          border: "1px solid #111111",
-                          borderRadius: "5px",
+                          background: "#202020",
+                          color: "#E5E5E5",
+                          border: "1px solid #444444",
+                          borderRadius: "7px",
                           cursor: "pointer",
                           alignSelf: "flex-start",
+                          fontSize: "12px",
                         }}
                       >
                         + Add User
@@ -372,12 +420,25 @@ export function CreateTask() {
             {primaryForm?.accessibility === "Restricted" ? (
               <div
                 style={{
-                  border: "1px solid #dddddd",
-                  borderRadius: "6px",
+                  border: "1px solid #303030",
+                  borderRadius: "8px",
                   padding: "14px",
+                  background: "#151515",
+                  display: "flex",
+                  flexDirection: "column",
+                  flex: 1,
+                  minHeight: 0,
                 }}
               >
-                <h4 style={{ margin: "0 0 12px" }}>Accessible To</h4>
+                <h4
+                  style={{
+                    margin: "0 0 12px",
+                    fontSize: "14px",
+                    color: "#F5F5F5",
+                  }}
+                >
+                  Accessible To
+                </h4>
 
                 <FieldArray name="accessibleTo">
                   {({ push, remove, form: { values } }) => (
@@ -386,14 +447,14 @@ export function CreateTask() {
                         display: "flex",
                         flexDirection: "column",
                         gap: "10px",
-                        maxHeight: "250px",
+                        minHeight: 0,
                         overflowY: "auto",
                       }}
                     >
                       {values.accessibleTo.map((item, index) => (
                         <div
                           key={index}
-                          style={{ display: "flex", gap: "8px" }}
+                          style={{ display: "flex", gap: "8px", minWidth: 0 }}
                         >
                           <Field
                             name={`accessibleTo.${index}`}
@@ -401,11 +462,13 @@ export function CreateTask() {
                             style={{
                               flex: 1,
                               minWidth: 0,
-                              padding: "10px",
-                              border: "1px solid #222222",
-                              borderRadius: "5px",
-                              background: "#ffffff",
-                              color: "#111111",
+                              padding: "11px",
+                              border: "1px solid #383838",
+                              borderRadius: "7px",
+                              background: "#191919",
+                              color: "#F5F5F5",
+                              fontSize: "13px",
+                              boxSizing: "border-box",
                             }}
                           />
 
@@ -413,12 +476,13 @@ export function CreateTask() {
                             type="button"
                             onClick={() => remove(index)}
                             style={{
-                              padding: "8px 12px",
-                              background: "#ffffff",
-                              color: "#111111",
-                              border: "1px solid #111111",
-                              borderRadius: "5px",
+                              padding: "9px 12px",
+                              background: "#251515",
+                              color: "#F87171",
+                              border: "1px solid #512626",
+                              borderRadius: "7px",
                               cursor: "pointer",
+                              fontSize: "12px",
                             }}
                           >
                             Remove
@@ -431,12 +495,13 @@ export function CreateTask() {
                         onClick={() => push("")}
                         style={{
                           padding: "9px 14px",
-                          background: "#ffffff",
-                          color: "#111111",
-                          border: "1px solid #111111",
-                          borderRadius: "5px",
+                          background: "#202020",
+                          color: "#E5E5E5",
+                          border: "1px solid #444444",
+                          borderRadius: "7px",
                           cursor: "pointer",
                           alignSelf: "flex-start",
+                          fontSize: "12px",
                         }}
                       >
                         + Add User
@@ -452,12 +517,14 @@ export function CreateTask() {
             <button
               type="submit"
               style={{
-                padding: "11px",
-                background: "#111111",
-                color: "#ffffff",
-                border: "1px solid #111111",
-                borderRadius: "5px",
-                fontWeight: "600",
+                marginTop: "auto",
+                padding: "12px",
+                background: "#FFFFFF",
+                color: "#111111",
+                border: "1px solid #FFFFFF",
+                borderRadius: "7px",
+                fontWeight: 650,
+                fontSize: "14px",
                 cursor: "pointer",
               }}
             >
