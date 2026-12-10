@@ -371,15 +371,17 @@ async function editPost(req, res) {
         },
         { returnDocument: true },
       );
-      const notifications = await notifyer(
-        userId,
-        updatedPost,
-        `${userName} edited the post ${updatedPost.title} check whats new..!!`,
-      );
-      await Notification.create(notifications);
-      req.app
-        .get("postEvents")
-        .emit("postNotification", { notifications, userId });
+      if (!visibility === "Owner") {
+        const notifications = await notifyer(
+          userId,
+          updatedPost,
+          `${userName} edited the post ${updatedPost.title} check whats new..!!`,
+        );
+        await Notification.create(notifications);
+        req.app
+          .get("postEvents")
+          .emit("postNotification", { notifications, userId });
+      }
       req.app.get("postEvents").emit("updateLog", {
         userId,
         data: userUpdate.activityLog,
