@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchLogs } from "../Thunk/apiThunk";
 export function ActivityLog() {
   const activityData = useSelector((state) => state.userData.activityLog);
-  console.log(activityData);
   const dispatch = useDispatch();
   useEffect(() => {
     dispatch(fetchLogs());

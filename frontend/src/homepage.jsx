@@ -6,17 +6,14 @@ import { Notifications } from "./profile/notifications";
 export function HomePagecards({ post }) {
   const [comment, setComment] = useState("");
   const userData = useSelector((state) => state.userData);
-  console.log(userData);
   const postData = useSelector((state) =>
     state.homePage.posts.find(
       (Post) => Post.data._id.toString() === post.data._id.toString(),
     ),
   );
-  console.log(post.data);
   const like = postData.data.likes.usersId.find(
     (id) => id.toString() === userData.userId.toString(),
   );
-  console.log(postData.data.likes.usersId, userData.userId, userData.userName);
   const dispatch = useDispatch();
   return (
     <div

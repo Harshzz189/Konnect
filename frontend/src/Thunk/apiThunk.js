@@ -14,7 +14,7 @@ export const fetchLogs = createAsyncThunk(
       thunkAPI.dispatch(
         displayError({ error: err?.response?.data || "Fetching Logs Failed" }),
       );
-      console.log(err.message);
+
       return thunkAPI.rejectWithValue(err.response.data);
     }
   },
@@ -26,11 +26,9 @@ export const fetchPosts = createAsyncThunk(
       const response = await axiosInstance.get("/getTasks", {
         withCredentials: true,
       });
-      console.log(response.data.data);
       thunkAPI.dispatch(currentUser(response.data.data.id));
       return response.data.data;
     } catch (err) {
-      console.log(err.message);
       thunkAPI.dispatch(
         displayError({ error: err?.response?.data || "Fetching Posts Failed" }),
       );
@@ -50,7 +48,6 @@ export const commentPost = createAsyncThunk(
       thunkAPI.dispatch(displaySuccess({ success: "Successfully Commented" }));
       return response.data;
     } catch (err) {
-      console.log(err.message);
       thunkAPI.dispatch(
         displayError({ error: err?.response?.data || "Comment was Failed" }),
       );
@@ -70,7 +67,6 @@ export const likePost = createAsyncThunk(
       thunkAPI.dispatch(displaySuccess({ success: "Like was updated" }));
       return response.data.data;
     } catch (err) {
-      console.log(err.message);
       thunkAPI.dispatch(
         displayError({ error: err?.response?.data || "Post Like Failed" }),
       );
@@ -87,7 +83,6 @@ export const fetchMyPosts = createAsyncThunk(
       });
       return response.data.data;
     } catch (err) {
-      console.log(err.message);
       thunkAPI.dispatch(
         displayError({
           error: err?.response?.data || "Fetching Your Data Failed",
@@ -111,7 +106,6 @@ export const deleteMyPost = createAsyncThunk(
       thunkAPI.dispatch(displaySuccess({ success: "Post Deleted" }));
       return response.data.data;
     } catch (err) {
-      console.log(err.message);
       thunkAPI.dispatch(
         displayError({ error: err?.response?.data || "Post Deletion  Failed" }),
       );
@@ -123,7 +117,6 @@ export const createPost = createAsyncThunk(
   "create/newPost",
   async (values, thunkAPI) => {
     try {
-      console.log(values);
       const response = await axiosInstance.post("/createPost", values, {
         withCredentials: true,
       });
@@ -132,7 +125,6 @@ export const createPost = createAsyncThunk(
         response.data.error.map((item) => {
           string += ` ${item}`;
         });
-        console.log({ ...string });
         thunkAPI.dispatch(
           displaySuccess({
             success: `Post Edited following Usernames${string}  didnt exist/already assinged  `,
@@ -143,7 +135,6 @@ export const createPost = createAsyncThunk(
       }
       return response.data.data;
     } catch (err) {
-      console.log(err.message);
       thunkAPI.dispatch(
         displayError({ error: err?.response?.data || "Post Creation Failed" }),
       );
@@ -155,7 +146,6 @@ export const editPost = createAsyncThunk(
   "edit/myTasks",
   async (values, thunkAPI) => {
     try {
-      console.log(values);
       const response = await axiosInstance.post(
         `/editPost/${values._id}`,
         values,
@@ -163,13 +153,13 @@ export const editPost = createAsyncThunk(
           withCredentials: true,
         },
       );
-      console.log(response.data.error);
+
       if (response.data.error) {
         let string = "";
         response.data.error.map((item) => {
           string += ` ${item}`;
         });
-        console.log({ ...string });
+
         thunkAPI.dispatch(
           displaySuccess({
             success: `Post Edited following Usernames${string}  didnt exist/already assinged  `,
@@ -181,7 +171,6 @@ export const editPost = createAsyncThunk(
 
       return response.data.data;
     } catch (err) {
-      console.log(err.message);
       thunkAPI.dispatch(
         displayError({ error: err?.response?.data || "Post Editing Failed" }),
       );
@@ -196,7 +185,6 @@ export const fetchNotifications = createAsyncThunk(
       const response = await axiosInstance.get("/getNotifications", {
         withCredentials: true,
       });
-      console.log(response.data);
       return response.data.data;
     } catch (err) {
       thunkAPI.dispatch(

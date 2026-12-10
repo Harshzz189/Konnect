@@ -13,7 +13,6 @@ export function ProtectedRoute({ children }) {
         //Here Console was ruuning for 4 times  note down this here
         setAuthorised(res.data.data);
       } catch (err) {
-        console.log(err.message);
       } finally {
         setLoading(false);
       }

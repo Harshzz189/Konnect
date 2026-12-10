@@ -10,7 +10,6 @@ export function UpdateForm({ post, setLaunchForm }) {
   const postData = useSelector((state) =>
     state.profilePage.posts.find((item) => item.data._id === post._id),
   );
-  console.log(postData);
   let accessibleData = [""];
   let visibleData = [""];
 
@@ -319,8 +318,6 @@ export function UpdateForm({ post, setLaunchForm }) {
                       background: "#151515",
                     }}
                   >
-                    {console.log(values)}
-
                     <label
                       style={{
                         fontSize: "13px",

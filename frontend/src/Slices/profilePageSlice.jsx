@@ -12,7 +12,6 @@ const profilePageSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(fetchMyPosts.fulfilled, (state, action) => {
-        console.log(action.payload);
         state.posts = [];
         action.payload.map((post) => {
           state.posts.push({ data: post, postError: null });
@@ -22,7 +21,6 @@ const profilePageSlice = createSlice({
         state.pageError = action.payload.error;
       })
       .addCase(deleteMyPost.fulfilled, (state, action) => {
-        console.log(action.payload);
         const postId = action.payload._id;
         state.posts = state.posts.filter((post) => post.data._id !== postId);
       })

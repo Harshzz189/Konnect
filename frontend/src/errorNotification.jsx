@@ -5,7 +5,6 @@ import { removeError } from "./Slices/errorSlice";
 export function ErrorNotifier() {
   const dispatch = useDispatch();
   const data = useSelector((state) => state.errors);
-  console.log(data);
   useEffect(() => {
     if (data.mount) {
       const timer = setTimeout(() => {

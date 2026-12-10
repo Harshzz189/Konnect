@@ -31,7 +31,6 @@ export function LoginPage() {
         { email: values.email, password: values.password },
         { withCredentials: true },
       );
-      console.log(userLogin);
       if (userLogin.data.data) {
         socket.emit("joinRoom", userLogin.data.data._id);
         dispatch(currentUser(userLogin.data.data));

@@ -48,7 +48,6 @@ const postEditReducers = {
     );
 
     if (!alreadyExists) {
-      console.log(action.payload);
       state.posts.unshift({
         data: action.payload,
         postError: null,
@@ -80,7 +79,6 @@ const homePageSlice = createSlice({
         state.pageError = action.payload.error;
       })
       .addCase(commentPost.fulfilled, (state, action) => {
-        console.log(action.payload);
         const postId = action.payload.data._id;
         const index = state.posts.findIndex(
           (post) => post.data._id.toString() === postId.toString(),
