@@ -9,9 +9,11 @@ async function getPosts(req, res) {
         { visibility: "Everyone" },
         { "visibleTo._id": userId },
       ],
+    }).sort({
+      createdAt: -1,
     });
     return res.status(200).json({
-      data: totalTasks,
+      data: { data: totalTasks, id: userId },
       task: "all user eligible tasks fetched",
       error: null,
     });

@@ -183,7 +183,6 @@ function PostCards({ post }) {
               }}
               onClick={() => {
                 dispatch(deleteMyPost({ _id: post.data._id }));
-                setAction("Delete");
               }}
             >
               Delete

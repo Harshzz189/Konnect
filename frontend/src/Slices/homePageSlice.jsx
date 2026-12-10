@@ -48,7 +48,8 @@ const postEditReducers = {
     );
 
     if (!alreadyExists) {
-      state.posts.push({
+      console.log(action.payload);
+      state.posts.unshift({
         data: action.payload,
         postError: null,
       });
@@ -65,7 +66,7 @@ const homePageSlice = createSlice({
       .addCase(fetchPosts.fulfilled, (state, action) => {
         state.posts = [];
         state.pageError = null;
-        action.payload.map((post) => {
+        action.payload.data.map((post) => {
           state.posts.push({
             data: post,
             postError: null,

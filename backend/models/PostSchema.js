@@ -44,6 +44,7 @@ const postSchema = new Mongoose.Schema(
         userName: { type: String },
       },
     ],
+    userName: { type: String },
   },
   { timestamps: true },
 );

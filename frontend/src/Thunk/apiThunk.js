@@ -1,6 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axiosInstance from "./axios";
 import { displayError, displaySuccess } from "../Slices/errorSlice";
+import { currentUser } from "../Slices/userSlice";
 export const fetchLogs = createAsyncThunk(
   "fetch/userLogs",
   async (values, thunkAPI) => {
@@ -26,6 +27,7 @@ export const fetchPosts = createAsyncThunk(
         withCredentials: true,
       });
       console.log(response.data.data);
+      thunkAPI.dispatch(currentUser(response.data.data.id));
       return response.data.data;
     } catch (err) {
       console.log(err.message);
@@ -125,7 +127,20 @@ export const createPost = createAsyncThunk(
       const response = await axiosInstance.post("/createPost", values, {
         withCredentials: true,
       });
-      thunkAPI.dispatch(displaySuccess({ success: "Post Created " }));
+      if (response.data.error) {
+        let string = "";
+        response.data.error.map((item) => {
+          string += ` ${item}`;
+        });
+        console.log({ ...string });
+        thunkAPI.dispatch(
+          displaySuccess({
+            success: `Post Edited following Usernames${string}  didnt exist/already assinged  `,
+          }),
+        );
+      } else {
+        thunkAPI.dispatch(displaySuccess({ success: "Post Edited" }));
+      }
       return response.data.data;
     } catch (err) {
       console.log(err.message);

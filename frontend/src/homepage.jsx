@@ -6,11 +6,13 @@ import { Notifications } from "./profile/notifications";
 export function HomePagecards({ post }) {
   const [comment, setComment] = useState("");
   const userData = useSelector((state) => state.userData);
+  console.log(userData);
   const postData = useSelector((state) =>
     state.homePage.posts.find(
       (Post) => Post.data._id.toString() === post.data._id.toString(),
     ),
   );
+  console.log(post.data);
   const like = postData.data.likes.usersId.find(
     (id) => id.toString() === userData.userId.toString(),
   );
@@ -124,7 +126,7 @@ export function HomePagecards({ post }) {
               <strong style={{ color: "#EAEAEA", fontWeight: 600 }}>
                 Posted by:
               </strong>{" "}
-              {post.data.createdBy?.userName}
+              {post.data.userName}
             </p>
 
             <small
@@ -227,62 +229,88 @@ export function HomePagecards({ post }) {
               boxSizing: "border-box",
             }}
           >
-            {post.data.comments?.map((comment) => (
+            {post.data.comments?.length > 0 ? (
+              post.data.comments.map((comment) => (
+                <div
+                  key={comment._id}
+                  style={{
+                    backgroundColor: "#181818",
+                    marginBottom: "10px",
+                    padding: "12px",
+                    border: "1px solid #333333",
+                    borderRadius: "9px",
+                    overflowWrap: "anywhere",
+                    boxSizing: "border-box",
+                  }}
+                >
+                  <p
+                    style={{
+                      margin: "0 0 10px",
+                      lineHeight: 1.55,
+                      color: "#E8E8E8",
+                      fontSize: "13px",
+                    }}
+                  >
+                    {comment.comment}
+                  </p>
+
+                  <strong
+                    style={{
+                      color: "#C4C4C4",
+                      fontSize: "12px",
+                      fontWeight: 600,
+                    }}
+                  >
+                    {comment.userName}
+                  </strong>
+
+                  <p
+                    style={{
+                      fontSize: "11px",
+                      color: "#858585",
+                      marginBottom: 0,
+                      marginTop: "5px",
+                    }}
+                  >
+                    {new Date(comment.time).toLocaleString("en-IN", {
+                      day: "2-digit",
+                      month: "short",
+                      year: "numeric",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      hour12: true,
+                    })}
+                  </p>
+                </div>
+              ))
+            ) : (
               <div
-                key={comment._id}
                 style={{
-                  backgroundColor: "#181818",
-                  marginBottom: "10px",
-                  padding: "12px",
-                  border: "1px solid #333333",
-                  borderRadius: "9px",
-                  overflowWrap: "anywhere",
-                  boxSizing: "border-box",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  height: "100%",
+                  textAlign: "center",
+                  padding: "20px",
+                  color: "#777",
                 }}
               >
-                <p
+                <h3
                   style={{
-                    margin: "0 0 10px",
-                    lineHeight: 1.55,
-                    color: "#E8E8E8",
-                    fontSize: "13px",
+                    fontFamily: "Georgia, serif",
+                    fontStyle: "italic",
+                    fontWeight: 400,
+                    color: "#D4D4D4",
+                    fontSize: "20px",
+                    margin: "0 0 8px",
                   }}
                 >
-                  {comment.comment}
-                </p>
-
-                <strong
-                  style={{
-                    color: "#C4C4C4",
-                    fontSize: "12px",
-                    fontWeight: 600,
-                  }}
-                >
-                  {comment.userName}
-                </strong>
-
-                <p
-                  style={{
-                    fontSize: "11px",
-                    color: "#858585",
-                    marginBottom: 0,
-                    marginTop: "5px",
-                  }}
-                >
-                  {new Date(comment.time).toLocaleString("en-IN", {
-                    day: "2-digit",
-                    month: "short",
-                    year: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    hour12: true,
-                  })}
-                </p>
+                  No comments yet.
+                </h3>
               </div>
-            ))}
+            )}
           </div>
-
-          {/* Always Visible Comment Input */}
           <div
             style={{
               display: "flex",
@@ -332,6 +360,7 @@ export function HomePagecards({ post }) {
               }}
               onClick={() => {
                 dispatch(commentPost({ _id: post.data._id, comment: comment }));
+                setComment("");
               }}
             >
               Comment

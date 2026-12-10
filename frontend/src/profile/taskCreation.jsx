@@ -1,10 +1,12 @@
 import { Formik, Form, Field, ErrorMessage, FieldArray } from "formik";
 import { useDispatch } from "react-redux";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import * as yup from "yup";
 import { createPost } from "../Thunk/apiThunk";
 export function CreateTask() {
   const [primaryForm, setPrimaryForm] = useState({});
+  const [wrap, setWrap] = useState(false);
+  const primaryFormRef = useRef(null);
   const dispatch = useDispatch();
   const initialValues = {
     title: "",
@@ -29,8 +31,9 @@ export function CreateTask() {
       is: "Restricted",
       then: (schema) =>
         schema
-          .of(yup.string().trim().required("Username is required"))
-          .min(1, "Add at least one user"),
+          .of(yup.string().trim().required("Username cannot be empty"))
+          .min(1, "Add at least one user")
+          .required("Add at least one user"),
       otherwise: (schema) => schema.notRequired(),
     }),
 
@@ -38,8 +41,9 @@ export function CreateTask() {
       is: "Restricted",
       then: (schema) =>
         schema
-          .of(yup.string().trim().required("Username is required"))
-          .min(1, "Add at least one user"),
+          .of(yup.string().trim().required("Username cannot be empty"))
+          .min(1, "Add at least one user")
+          .required("Add at least one user"),
       otherwise: (schema) => schema.notRequired(),
     }),
   });
@@ -49,6 +53,7 @@ export function CreateTask() {
       values.visibility === "Restricted"
     ) {
       setPrimaryForm(values);
+      setWrap((prev) => !prev);
       return;
     } else {
       dispatch(
@@ -64,7 +69,7 @@ export function CreateTask() {
       );
     }
   }
-  function onSubmit2(values) {
+  function onSubmit2(values, { resetForm }) {
     dispatch(
       createPost({
         title: primaryForm.title,
@@ -76,6 +81,8 @@ export function CreateTask() {
         visibleTo: values.visibleTo,
       }),
     );
+    primaryFormRef.current.resetForm();
+    setWrap((prev) => !prev);
   }
   return (
     <div
@@ -98,6 +105,7 @@ export function CreateTask() {
       <Formik
         initialValues={initialValues}
         validationSchema={validationSchema}
+        innerRef={primaryFormRef}
         onSubmit={onSubmit}
       >
         <Form
@@ -166,8 +174,6 @@ export function CreateTask() {
             component="div"
             style={{ color: "#F87171", fontSize: "12px" }}
           />
-
-          {/* Privacy */}
           <div
             style={{
               display: "flex",
@@ -205,8 +211,6 @@ export function CreateTask() {
               style={{ color: "#F87171", fontSize: "12px", width: "100%" }}
             />
           </div>
-
-          {/* Visibility */}
           <div
             style={{
               display: "flex",
@@ -240,8 +244,6 @@ export function CreateTask() {
               style={{ color: "#F87171", fontSize: "12px", width: "100%" }}
             />
           </div>
-
-          {/* Accessibility */}
           <div
             style={{
               display: "flex",
@@ -296,8 +298,9 @@ export function CreateTask() {
         </Form>
       </Formik>
 
-      {primaryForm?.visibility === "Restricted" ||
-      primaryForm?.accessibility === "Restricted" ? (
+      {(primaryForm?.visibility === "Restricted" ||
+        primaryForm?.accessibility === "Restricted") &&
+      wrap ? (
         <Formik
           onSubmit={onSubmit2}
           validationSchema={validationSchema2}

@@ -35,8 +35,8 @@ export function SocketHandler() {
       dispatch(updateLogData(values));
     }
     function updateUserNotifications(values) {
-      dispatch(displaySuccess({ success: values.data }));
       dispatch(updateNotifications(values));
+      dispatch(displaySuccess({ success: values?.data }));
     }
     function updateNewPost(values) {
       dispatch(handleNewPost(values));

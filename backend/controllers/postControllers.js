@@ -89,22 +89,25 @@ async function createPost(req, res) {
           { userName },
           { _id: true, userName: true },
         );
+
         if (response) {
           visibleUserData.push(response);
-        } else {
+        } else if (!errorData.includes(userName)) {
           errorData.push(userName);
         }
       }
     }
+
     if (accessibility === "Restricted") {
       for (const userName of accessibleTo) {
         const response = await User.findOne(
           { userName },
           { _id: true, userName: true },
         );
+
         if (response) {
           accessibleUserData.push(response);
-        } else {
+        } else if (!errorData.includes(userName)) {
           errorData.push(userName);
         }
       }
@@ -120,6 +123,7 @@ async function createPost(req, res) {
       accessibleTo: accessibleUserData,
       visibleTo: visibleUserData,
       visibility,
+      userName: req.user.userName,
     });
     const userUpdate = await User.findByIdAndUpdate(
       userId,
@@ -133,15 +137,17 @@ async function createPost(req, res) {
       },
       { returnDocument: true },
     );
-    const notifications = await notifyer(
-      userId,
-      newTask,
-      `${userName} posted t ${newTask.title}`,
-    );
-    await Notification.create(notifications);
-    req.app
-      .get("postEvents")
-      .emit("postNotification", { notifications, userId });
+    if (!visibility === "Owner") {
+      const notifications = await notifyer(
+        userId,
+        newTask,
+        `${userName} posted t ${newTask.title}`,
+      );
+      await Notification.create(notifications);
+      req.app
+        .get("postEvents")
+        .emit("postNotification", { notifications, userId });
+    }
     req.app.get("postEvents").emit("updateLog", {
       userId,
       data: userUpdate.activityLog,
@@ -287,20 +293,26 @@ async function editPost(req, res) {
           );
 
           if (!response) {
-            errorData.push(userName);
+            if (!errorData.includes(userName)) {
+              errorData.push(userName);
+            }
+            continue;
           }
 
           const alreadyExists =
-            postExists.visibleTo.some((user) => user.userName === userName) &&
+            postExists.visibleTo.some((user) => user.userName === userName) ||
             visibleUserData.some((user) => user.userName === userName);
 
           if (alreadyExists) {
-            errorData.push(userName);
+            if (!errorData.includes(userName)) {
+              errorData.push(userName);
+            }
           } else {
             visibleUserData.push(response);
           }
         }
       }
+
       if (accessibility === "Restricted") {
         for (const userName of accessibleTo) {
           const response = await User.findOne(
@@ -318,7 +330,7 @@ async function editPost(req, res) {
           const alreadyExists =
             postExists.accessibleTo.some(
               (user) => user.userName === userName,
-            ) && accessibleUserData.some((user) => user.userName === userName);
+            ) || accessibleUserData.some((user) => user.userName === userName);
 
           if (alreadyExists) {
             if (!errorData.includes(userName)) {

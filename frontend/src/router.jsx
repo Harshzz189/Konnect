@@ -38,7 +38,7 @@ export function Navigation() {
       <div
         style={{
           display: "grid",
-          gridTemplateRows: "60px minmax(0, 1fr)",
+          gridTemplateRows: "70px minmax(0, 1fr)",
           width: "100vw",
           height: "100vh",
           boxSizing: "border-box",
@@ -52,23 +52,64 @@ export function Navigation() {
         <div
           style={{
             display: "flex",
+            flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
             background: "#111111",
             borderBottom: "1px solid #292929",
+            padding: "18px",
           }}
         >
-          <h1
+          <div
             style={{
-              fontSize: "24px",
-              fontWeight: 700,
-              letterSpacing: "2px",
-              margin: 0,
-              color: "#FFFFFF",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "14px",
             }}
           >
-            KONNECT
-          </h1>
+            <div
+              style={{
+                width: "46px",
+                height: "46px",
+                borderRadius: "14px",
+                background: "#F5F5F5",
+                color: "#0A0A0A",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: "24px",
+                fontWeight: "bold",
+              }}
+            >
+              K
+            </div>
+
+            <h1
+              style={{
+                fontFamily: "Georgia, serif",
+                fontStyle: "italic",
+                fontWeight: 600,
+                fontSize: "34px",
+                letterSpacing: "-1.5px",
+                margin: 0,
+                color: "#FFFFFF",
+              }}
+            >
+              Konnect
+            </h1>
+          </div>
+
+          <p
+            style={{
+              margin: "8px 0 0",
+              color: "#777777",
+              fontSize: "10px",
+              letterSpacing: "2px",
+            }}
+          >
+            V1.0 · Konnect · CREATE · REACT · COMMENT
+          </p>
         </div>
         <div
           style={{

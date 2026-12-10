@@ -16,8 +16,7 @@ const logReducer = {
 const updateUser = {
   currentUser: (state, action) => {
     console.log(action.payload);
-    state.userName = action.payload.userName;
-    state.userId = action.payload._id;
+    state.userId = action.payload;
   },
 };
 const notificationReducer = {
