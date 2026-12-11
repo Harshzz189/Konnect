@@ -47,7 +47,7 @@ export function CreateTask() {
       otherwise: (schema) => schema.notRequired(),
     }),
   });
-  function onSubmit(values) {
+  function onSubmit(values, { resetForm }) {
     if (
       values.accessibility === "Restricted" ||
       values.visibility === "Restricted"
@@ -66,7 +66,11 @@ export function CreateTask() {
           accessibleTo: [""],
           visibleTo: [""],
         }),
-      );
+      )
+        .then(() => {
+          resetForm();
+        })
+        .catch(() => {});
     }
   }
   function onSubmit2(values, { resetForm }) {

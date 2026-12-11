@@ -8,6 +8,7 @@ import { useDispatch } from "react-redux";
 import { currentUser } from "./Slices/userSlice";
 export function LoginPage() {
   const [isSignUp, setIsSignUp] = useState(false);
+  const [error, setError] = useState(null);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const initialValues = {
@@ -26,31 +27,34 @@ export function LoginPage() {
   });
   async function onSubmit(values) {
     if (!isSignUp) {
-      const userLogin = await axiosInstance.post(
-        "/logIn",
-        { email: values.email, password: values.password },
-        { withCredentials: true },
-      );
-      if (userLogin.data.data) {
+      try {
+        const userLogin = await axiosInstance.post(
+          "/logIn",
+          { email: values.email, password: values.password },
+          { withCredentials: true },
+        );
         socket.emit("joinRoom", userLogin.data.data._id);
         dispatch(currentUser(userLogin.data.data));
         return navigate("/home");
-      } else {
-        return navigate("/login");
+      } catch (err) {
+        setError(err.response.data.error);
+        return;
       }
     }
     if (isSignUp) {
-      const userSignUp = await axiosInstance.post("/signUp", {
-        email: values.email,
-        userName: values.userName,
-        password: values.password,
-      });
-      if (userSignUp.data.data) {
+      try {
+        const userSignUp = await axiosInstance.post("/signUp", {
+          email: values.email,
+          userName: values.userName,
+          password: values.password,
+        });
         socket.emit("joinRoom", userSignUp.data.data._id);
         dispatch(currentUser(userSignUp.data.data));
         return navigate("/home");
-      } else {
-        return navigate("/login");
+      } catch (err) {
+        console.log(err.response);
+        setError(err.response.data.error);
+        return;
       }
     }
   }
@@ -476,7 +480,27 @@ export function LoginPage() {
               </div>
             </Form>
           </Formik>
-
+          <div style={{ marginTop: "18px" }}>
+            {error && (
+              <div
+                style={{
+                  padding: "13px 15px",
+                  background: "rgba(239, 68, 68, 0.08)",
+                  border: "1px solid rgba(239, 68, 68, 0.25)",
+                  borderRadius: "10px",
+                  color: "#f87171",
+                  fontSize: "13px",
+                  lineHeight: "1.6",
+                  display: "flex",
+                  alignItems: "flex-start",
+                  gap: "10px",
+                }}
+              >
+                <span style={{ fontSize: "15px" }}>⚠</span>
+                <span>{error}</span>
+              </div>
+            )}
+          </div>
           <p
             style={{
               textAlign: "center",

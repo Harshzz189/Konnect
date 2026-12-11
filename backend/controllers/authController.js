@@ -1,6 +1,13 @@
 const { User } = require("../models/userSchema");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
+function getMongoErrors(error) {
+  if (error.name === "ValidationError") {
+    return Object.values(error.errors).map((err) => err.message);
+  }
+
+  return [error.message];
+}
 async function signUp(req, res) {
   const { email, userName, password } = req.body;
   try {
@@ -15,14 +22,29 @@ async function signUp(req, res) {
       });
     } else {
       const userData = await User.create({ email, userName, password });
+      const token = jwt.sign(
+        { userName: userData.userName, _id: userData._id },
+        process.env.JWT_SECRET,
+        {
+          expiresIn: "24h",
+        },
+      );
+      res.cookie("auth", token, {
+        httpOnly: true,
+        sameSite: "none",
+        secure: true,
+        maxAge: 1000 * 60 * 60 * 24,
+      });
       res
         .status(201)
         .json({ data: userData, log: "creation Completed", error: null });
     }
   } catch (err) {
-    res
-      .status(400)
-      .json({ data: null, log: "creation failed", error: err.message });
+    res.status(400).json({
+      data: null,
+      log: "creation failed",
+      error: getMongoErrors(err) || err.message,
+    });
   }
 }
 async function login(req, res) {
@@ -62,9 +84,7 @@ async function login(req, res) {
           .json({ data: isExisted, log: "Login SuccessFull", error: null });
       }
     }
-  } catch (err) {
-    console.log(err.message);
-  }
+  } catch (err) {}
 }
 async function isAuthorised(req, res) {
   try {

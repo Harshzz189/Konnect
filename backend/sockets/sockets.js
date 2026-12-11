@@ -4,6 +4,7 @@ function invokeSockets(server) {
 
   io.on("connection", (socket) => {
     socket.on("joinRoom", (postId) => {
+      console.log("room Joining", socket.id);
       socket.join(postId);
     });
     socket.on("leaveRoom", (postId) => {
