@@ -33,7 +33,7 @@ async function signUp(req, res) {
         httpOnly: true,
         sameSite: "none",
         secure: true,
-        maxAge: 1000 * 60 * 60 * 24,
+        maxAge: 1000 * 60 * 60 * 1,
       });
       res
         .status(201)
@@ -77,7 +77,7 @@ async function login(req, res) {
           httpOnly: true,
           sameSite: "none",
           secure: true,
-          maxAge: 1000 * 60 * 60 * 24,
+          maxAge: 1000 * 60 * 60 * 1,
         });
         return res
           .status(200)
